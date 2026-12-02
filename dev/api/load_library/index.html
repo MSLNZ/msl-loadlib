@@ -3062,15 +3062,15 @@ If <code>libtype</code> is</p>
             <span class="n">msg</span> <span class="o">=</span> <span class="s2">"Cannot load a COM library because comtypes is not installed.</span><span class="se">\n</span><span class="s2">Run: pip install comtypes"</span>
             <span class="k">raise</span> <span class="ne">OSError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
 
-        <span class="kn">from</span><span class="w"> </span><span class="nn">comtypes</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>  <span class="c1"># type: ignore[import-untyped] # pyright: ignore[reportMissingTypeStubs]  # noqa: PLC0415</span>
-            <span class="n">GUID</span><span class="p">,</span>  <span class="c1"># pyright: ignore[reportUnknownVariableType]</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">comtypes</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>  <span class="c1"># noqa: PLC0415</span>
+            <span class="n">GUID</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">comtypes.client</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>  <span class="c1"># type: ignore[import-untyped] # pyright: ignore[reportMissingTypeStubs]  # noqa: PLC0415</span>
-            <span class="n">CreateObject</span><span class="p">,</span>  <span class="c1"># pyright: ignore[reportUnknownVariableType]</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">comtypes.client</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>  <span class="c1"># noqa: PLC0415</span>
+            <span class="n">CreateObject</span><span class="p">,</span>
         <span class="p">)</span>
 
         <span class="k">try</span><span class="p">:</span>
-            <span class="n">clsid</span> <span class="o">=</span> <span class="n">GUID</span><span class="o">.</span><span class="n">from_progid</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_path</span><span class="p">)</span>  <span class="c1"># pyright: ignore[reportUnknownVariableType,reportUnknownMemberType]</span>
+            <span class="n">clsid</span> <span class="o">=</span> <span class="n">GUID</span><span class="o">.</span><span class="n">from_progid</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_path</span><span class="p">)</span>
         <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">):</span>
             <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Cannot find </span><span class="si">{</span><span class="n">path</span><span class="si">!r}</span><span class="s2"> [libtype='com']"</span>
             <span class="k">raise</span> <span class="ne">OSError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
