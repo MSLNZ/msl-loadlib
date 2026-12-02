@@ -7,15 +7,9 @@ import os
 import socket
 import subprocess
 import time
-import warnings
 from pathlib import Path
 from typing import TYPE_CHECKING
 from xml.etree import ElementTree as ET
-
-try:
-    import winreg
-except ImportError:
-    winreg = None  # type: ignore[assignment]
 
 from ._constants import IS_LINUX, IS_WINDOWS
 from .exceptions import ConnectionTimeoutError
@@ -25,6 +19,13 @@ if TYPE_CHECKING:
     from typing import Any
 
     from .typing import PathLike
+
+
+winreg: ModuleType | None
+try:
+    import winreg
+except ImportError:
+    winreg = None
 
 logger = logging.getLogger(__package__)
 
@@ -91,10 +92,7 @@ def is_comtypes_installed() -> bool:
     !!! note "Added in version 0.5"
     """
     try:
-        with warnings.catch_warnings():
-            # Ignore "You are running 'comtypes' on Python 3.15, ..."
-            warnings.simplefilter("ignore", FutureWarning)
-            import comtypes  # type: ignore[import-untyped] # pyright: ignore[reportMissingTypeStubs, reportUnusedImport]  # noqa: F401, PLC0415
+        import comtypes as _  # noqa: F401, PLC0415
     except ImportError:
         return False
     return True
@@ -297,7 +295,7 @@ def get_com_info(*additional_keys: str) -> dict[str, dict[str, str | None]]:  # 
     !!! note "Added in version 0.5"
     """
     if winreg is None:
-        return {}  # type: ignore[unreachable]
+        return {}
 
     results: dict[str, dict[str, str | None]] = {}
     for item in ["CLSID", r"Wow6432Node\CLSID"]:
@@ -381,7 +379,7 @@ def generate_com_wrapper(lib: Any, out_dir: PathLike | None = None) -> ModuleTyp
         msg = "Cannot create a COM wrapper because comtypes is not installed, run\n  pip install comtypes"
         raise OSError(msg)
 
-    import comtypes.client  # type: ignore[import-untyped] # pyright: ignore[reportMissingTypeStubs]  # noqa: PLC0415
+    import comtypes.client  # noqa: PLC0415
 
     # cache the value of gen_dir to reset it later
     assert isinstance(comtypes.client.gen_dir, str)  # pyright: ignore[reportUnknownMemberType] # noqa: S101
@@ -394,16 +392,16 @@ def generate_com_wrapper(lib: Any, out_dir: PathLike | None = None) -> ModuleTyp
     def from_pointer(p: Any) -> ModuleType:
         info = p.GetTypeInfo(0)
         type_lib, _ = info.GetContainingTypeLib()
-        module: ModuleType = comtypes.client.GetModule(type_lib)  # pyright: ignore[reportUnknownMemberType,reportUnknownVariableType]
-        return module  # pyright: ignore[reportUnknownVariableType]
+        module: ModuleType = comtypes.client.GetModule(type_lib)
+        return module
 
     mod: ModuleType
     try:
-        mod = comtypes.client.GetModule(lib)  # pyright: ignore[reportUnknownMemberType,reportUnknownVariableType]
+        mod = comtypes.client.GetModule(lib)
     except OSError:
         if not isinstance(lib, str):
             raise
-        obj = comtypes.client.CreateObject(lib)  # pyright: ignore[reportUnknownMemberType,reportUnknownVariableType]
+        obj = comtypes.client.CreateObject(lib)
         mod = from_pointer(obj)
     except (AttributeError, TypeError) as e:
         if "LoadLibrary" in str(e):
@@ -416,4 +414,4 @@ def generate_com_wrapper(lib: Any, out_dir: PathLike | None = None) -> ModuleTyp
     if out_dir is not None:
         comtypes.client.gen_dir = cached_gen_dir
 
-    return mod  # pyright: ignore[reportUnknownVariableType]
+    return mod

@@ -181,15 +181,15 @@ class LoadLibrary:
                 msg = "Cannot load a COM library because comtypes is not installed.\nRun: pip install comtypes"
                 raise OSError(msg)
 
-            from comtypes import (  # type: ignore[import-untyped] # pyright: ignore[reportMissingTypeStubs]  # noqa: PLC0415
-                GUID,  # pyright: ignore[reportUnknownVariableType]
+            from comtypes import (  # noqa: PLC0415
+                GUID,
             )
-            from comtypes.client import (  # type: ignore[import-untyped] # pyright: ignore[reportMissingTypeStubs]  # noqa: PLC0415
-                CreateObject,  # pyright: ignore[reportUnknownVariableType]
+            from comtypes.client import (  # noqa: PLC0415
+                CreateObject,
             )
 
             try:
-                clsid = GUID.from_progid(self._path)  # pyright: ignore[reportUnknownVariableType,reportUnknownMemberType]
+                clsid = GUID.from_progid(self._path)
             except (TypeError, OSError):
                 msg = f"Cannot find {path!r} [libtype='com']"
                 raise OSError(msg) from None

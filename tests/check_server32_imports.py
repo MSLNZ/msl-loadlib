@@ -36,7 +36,7 @@ if sys.version_info[:2] >= (3, 12):
 
 if sys.platform == "win32":
     import clr  # type: ignore[import-untyped]
-    import comtypes  # type: ignore[import-untyped]
+    import comtypes
     import pythonnet  # type: ignore[import-untyped]
 
 # Builtin modules in Python 3 (https://docs.python.org/3/py-modindex.html)

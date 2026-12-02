@@ -26,26 +26,26 @@ from __future__ import annotations
 
 import ctypes
 import os
-import warnings
 from ctypes import wintypes as wt
 from enum import IntEnum, IntFlag
 from itertools import count
 from typing import TYPE_CHECKING
 
-with warnings.catch_warnings():
-    # Ignore "You are running 'comtypes' on Python 3.15, ..."
-    warnings.simplefilter("ignore", FutureWarning)
-    try:
-        import comtypes  # type: ignore[import-untyped]  # pyright: ignore[reportMissingTypeStubs]
-        from comtypes import client  # pyright: ignore[reportUnknownVariableType, reportMissingTypeStubs]
-    except ImportError:
-        comtypes = client = None
-
 if TYPE_CHECKING:
     from collections.abc import Iterator
+    from types import ModuleType
     from typing import Any, Callable
 
     from .typing import PathLike
+
+comtypes: ModuleType | None
+client: ModuleType | None
+try:
+    import comtypes
+    from comtypes import client
+except ImportError:
+    comtypes = client = None
+
 
 __all__: list[str] = [
     "Application",
@@ -1085,9 +1085,9 @@ class Application:
             An `_AdviseConnection` object from `comtypes`.
         """
         assert client is not None  # noqa: S101
-        cxn = client.GetEvents(source, sink or self, interface=interface)  # pyright: ignore[reportUnknownMemberType,reportUnknownVariableType]
+        cxn = client.GetEvents(source, sink or self, interface=interface)
         self._events.append(cxn)
-        return cxn  # pyright: ignore[reportUnknownVariableType]
+        return cxn
 
     @property
     def hwnd(self) -> int:
@@ -1131,7 +1131,7 @@ class Application:
             raise OSError(msg)
 
         try:
-            window_name = str(comtypes.GUID.from_progid(activex_id))  # pyright: ignore[reportUnknownMemberType,reportUnknownArgumentType]
+            window_name = str(comtypes.GUID.from_progid(activex_id))
         except (TypeError, OSError):
             window_name = None
 
@@ -1155,13 +1155,13 @@ class Application:
             instance=kernel32.GetModuleHandleW(None),
         )
 
-        unknown = ctypes.POINTER(comtypes.IUnknown)()  # pyright: ignore[reportUnknownMemberType, reportUnknownArgumentType, reportDeprecated]
+        unknown = ctypes.POINTER(comtypes.IUnknown)()  # pyright: ignore[reportDeprecated]
         ret = atl.AtlAxGetControl(hwnd, ctypes.byref(unknown))
         if ret != 0:
             msg = f"AtlAxGetControl {ctypes.WinError()}"
             raise OSError(msg)
         assert client is not None  # noqa: S101
-        return client.GetBestInterface(unknown)  # pyright: ignore[reportUnknownMemberType,reportUnknownVariableType]
+        return client.GetBestInterface(unknown)
 
     @property
     def menu(self) -> Menu:
@@ -1289,4 +1289,4 @@ class Application:
             timeout: The number of seconds to wait for events to occur.
         """
         assert client is not None  # noqa: S101
-        client.PumpEvents(timeout)  # pyright: ignore[reportUnknownMemberType]
+        client.PumpEvents(timeout)
