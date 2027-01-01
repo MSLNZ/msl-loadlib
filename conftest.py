@@ -16,6 +16,11 @@ try:
 except (ImportError, RuntimeError):
     clr = None
 
+try:
+    import numpy as np
+except (ImportError, RuntimeError):
+    np = None
+
 from msl.loadlib import IS_PYTHON_64BIT
 
 IS_WINDOWS: bool = sys.platform == "win32"
@@ -123,6 +128,12 @@ def no_pythonnet() -> None:
         pytest.skip("pythonnet is not installed/supported on this platform")
 
 
+def no_numpy() -> None:
+    """Skip doctest if numpy is not installed."""
+    if np is None:
+        pytest.skip("numpy is not installed/supported on this platform")
+
+
 def no_server32() -> None:
     """Skip doctest if a 32-bit server has not been frozen for this architecture."""
     if IS_MAC or IS_LINUX_AARCH64:
@@ -148,6 +159,7 @@ def doctest_skipif(doctest_namespace: dict[str, Callable[[], None]]) -> None:
             "SKIP_IF_NO_LABVIEW32": no_labview32,
             "SKIP_IF_NO_LABVIEW64": no_labview64,
             "SKIP_IF_NO_PYTHONNET": no_pythonnet,
+            "SKIP_IF_NO_NUMPY": no_numpy,
             "SKIP_IF_NO_SERVER32": no_server32,
             "SKIP_IF_NOT_WINDOWS": not_windows,
             "SKIP_IF_WINDOWS_GITHUB_ACTIONS": win32_github_actions,
