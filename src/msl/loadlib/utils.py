@@ -62,7 +62,7 @@ def is_pythonnet_installed() -> bool:
         Whether `pythonnet` is installed.
     """
     try:
-        import clr  # type: ignore[import-untyped] # pyright: ignore[reportMissingTypeStubs, reportUnusedImport]  # noqa: F401, PLC0415
+        import clr  # noqa: F401, PLC0415
     except ImportError:
         return False
     return True
@@ -77,7 +77,7 @@ def is_py4j_installed() -> bool:
     !!! note "Added in version 0.4"
     """
     try:
-        import py4j  # type: ignore[import-untyped] # pyright: ignore[reportMissingTypeStubs, reportUnusedImport]  # noqa: F401, PLC0415
+        import py4j  # noqa: F401, PLC0415
     except ImportError:
         return False
     return True
@@ -236,11 +236,10 @@ def is_port_in_use(port: int) -> bool:
 
 def get_available_port() -> int:
     """[int][] &mdash; Returns a port number that is available."""
-    port: int
     with socket.socket() as sock:
         sock.bind(("", 0))
         _, port = sock.getsockname()
-        return port
+        return int(port)
 
 
 def wait_for_server(host: str, port: int, timeout: float) -> None:
@@ -332,9 +331,9 @@ def get_com_info(*additional_keys: str) -> dict[str, dict[str, str | None]]:  # 
                     except OSError:  # noqa: PERF203
                         results[clsid][name] = None
             finally:
-                winreg.CloseKey(sub_key)
+                _ = winreg.CloseKey(sub_key)
 
-        winreg.CloseKey(key)
+        _ = winreg.CloseKey(key)
 
     return results
 
@@ -382,7 +381,7 @@ def generate_com_wrapper(lib: Any, out_dir: PathLike | None = None) -> ModuleTyp
     import comtypes.client  # noqa: PLC0415
 
     # cache the value of gen_dir to reset it later
-    assert isinstance(comtypes.client.gen_dir, str)  # pyright: ignore[reportUnknownMemberType] # noqa: S101
+    assert isinstance(comtypes.client.gen_dir, str)  # pyrefly: ignore[unknown-attribute-access]  # noqa: S101
     cached_gen_dir: str = comtypes.client.gen_dir
     if out_dir is not None:
         gen_dir = Path(os.fsdecode(out_dir)).resolve()

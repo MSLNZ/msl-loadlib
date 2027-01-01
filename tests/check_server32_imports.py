@@ -18,7 +18,6 @@ The following error will be displayed when the script exits (but that's ok)
 
 """
 
-# pyright: reportUnusedImport=false, reportMissingTypeStubs=false
 from __future__ import annotations
 
 import importlib
@@ -35,9 +34,9 @@ if sys.version_info[:2] >= (3, 12):
     from sys import monitoring
 
 if sys.platform == "win32":
-    import clr  # type: ignore[import-untyped]
+    import clr
     import comtypes
-    import pythonnet  # type: ignore[import-untyped]
+    import pythonnet
 
 # Builtin modules in Python 3 (https://docs.python.org/3/py-modindex.html)
 modules = [

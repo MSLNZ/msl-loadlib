@@ -6,7 +6,7 @@ if Server32.is_interpreter():
 
     skipif_no_server32 = Mock()
 else:
-    from conftest import skipif_no_server32  # type: ignore[assignment]
+    from conftest import skipif_no_server32
 
 
 class Ex32(Server32):
@@ -25,12 +25,13 @@ class Ex64(Client64):
         super().__init__(__file__)
 
     def ex_dir(self) -> str:
-        reply: str = self.request32("ex_dir")
+        reply = self.request32("ex_dir")
+        assert isinstance(reply, str)
         return reply
 
 
 @skipif_no_server32
-def test_examples_dir() -> None:  # type: ignore[misc]
+def test_examples_dir() -> None:
     assert Server32.examples_dir() == EXAMPLES_DIR
 
     with Ex64() as e:

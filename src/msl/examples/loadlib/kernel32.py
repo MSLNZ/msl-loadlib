@@ -64,7 +64,7 @@ class SystemTime(ctypes.Structure):
     [SYSTEMTIME]: https://msdn.microsoft.com/en-us/library/windows/desktop/ms724950(v=vs.85).aspx
     """
 
-    _fields_ = (  # pyright: ignore[reportUnannotatedClassAttribute]
+    _fields_ = (
         ("wYear", WORD),
         ("wMonth", WORD),
         ("wDayOfWeek", WORD),

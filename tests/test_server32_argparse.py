@@ -16,9 +16,9 @@ if Server32.is_interpreter():
     skipif_no_server32 = Mock()
     skipif_not_windows = Mock()
 else:
-    import pytest  # type: ignore[assignment]
+    import pytest
 
-    from conftest import skipif_no_server32, skipif_not_windows  # type: ignore[assignment]
+    from conftest import skipif_no_server32, skipif_not_windows
 
 IS_WINDOWS: bool = sys.platform == "win32"
 
@@ -43,11 +43,11 @@ class ArgParse32(Server32):
         # the server creates the os.added_dll_directories attribute (Windows only)
         self.dll_dirs: str | list[str]
         try:
-            dll_dirs = os.added_dll_directories  # type: ignore[attr-defined] # pyright: ignore[reportAttributeAccessIssue,reportUnknownMemberType,reportUnknownVariableType]
+            dll_dirs = os.added_dll_directories  # pyrefly: ignore[missing-attribute]  # ty: ignore[missing-attribute]
         except AttributeError:
             self.dll_dirs = "os.added_dll_directories does not exist"
         else:
-            self.dll_dirs = [p.path for p in dll_dirs]  # pyright: ignore[reportUnknownMemberType,reportUnknownVariableType]
+            self.dll_dirs = [p.path for p in dll_dirs]  # pyrefly: ignore[unknown-from-error]
 
     @staticmethod
     def is_in_sys_path(path: str) -> bool:
@@ -70,26 +70,30 @@ class ArgParse64(Client64):
 
     def is_in_sys_path(self, path: str | bytes | Path | BytesPath) -> bool:
         p = os.path.abspath(os.fsdecode(path))  # noqa: PTH100
-        reply: bool = self.request32("is_in_sys_path", p)
+        reply = self.request32("is_in_sys_path", p)
+        assert isinstance(reply, bool)
         return reply
 
     def is_in_environ_path(self, path: str | bytes | Path | BytesPath) -> bool:
         p = os.path.abspath(os.fsdecode(path))  # noqa: PTH100
-        reply: bool = self.request32("is_in_environ_path", p)
+        reply = self.request32("is_in_environ_path", p)
+        assert isinstance(reply, bool)
         return reply
 
     def is_in_dll_dirs(self, path: str | bytes | Path | BytesPath) -> bool:
         p = os.path.abspath(os.fsdecode(path))  # noqa: PTH100
-        reply: bool = self.request32("is_in_dll_dirs", p)
+        reply = self.request32("is_in_dll_dirs", p)
+        assert isinstance(reply, bool)
         return reply
 
     def get_kwarg(self, key: str) -> str:
-        reply: str = self.request32("get_kwarg", key)
+        reply = self.request32("get_kwarg", key)
+        assert isinstance(reply, str)
         return reply
 
 
 @skipif_no_server32
-def test_arg_parser_iterable() -> None:  # type: ignore[misc]
+def test_arg_parser_iterable() -> None:
     sys_path: list[bytes | str | Path | BytesPath]
     env_path: list[bytes | str | Path | BytesPath]
     if IS_WINDOWS:
@@ -144,7 +148,7 @@ def test_arg_parser_iterable() -> None:  # type: ignore[misc]
 
 
 @skipif_not_windows
-def test_add_dll_directory_win32() -> None:  # type: ignore[misc]
+def test_add_dll_directory_win32() -> None:
     with ArgParse64() as a:
         assert a.request32("dll_dirs") == "os.added_dll_directories does not exist"
 
@@ -162,14 +166,14 @@ def test_add_dll_directory_win32() -> None:  # type: ignore[misc]
         for item in dll_dirs:
             assert a.is_in_dll_dirs(item)
 
-    with pytest.raises(ConnectionTimeoutError, match=r"FileNotFoundError"):  # noqa: SIM117
+    with pytest.raises(ConnectionTimeoutError, match=r"FileNotFoundError"):  # pyrefly: ignore[partially-unknown-type]  # noqa: SIM117
         with ArgParse64(add_dll_directory="C:\\does\\not\\exist", timeout=5):
             pass
 
 
-@pytest.mark.skipif(IS_WINDOWS, reason="do not test on Windows")  # type: ignore[untyped-decorator]
+@pytest.mark.skipif(IS_WINDOWS, reason="do not test on Windows")  # pyrefly: ignore[partially-unknown-type, untyped-function-decorator]
 @skipif_no_server32
-def test_add_dll_directory_linux() -> None:  # type: ignore[misc]
-    with pytest.raises(ConnectionTimeoutError, match=r"not supported"):  # noqa: SIM117
+def test_add_dll_directory_linux() -> None:
+    with pytest.raises(ConnectionTimeoutError, match=r"not supported"):  # pyrefly: ignore[partially-unknown-type]  # noqa: SIM117
         with ArgParse64(add_dll_directory="/home", timeout=2):
             pass

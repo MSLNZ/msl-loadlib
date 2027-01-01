@@ -141,7 +141,7 @@ def test_generate_com_wrapper() -> None:
     #   OSError: [WinError -2147467259] Unspecified error
     # when generating the wrapper
     def run() -> None:
-        assert isinstance(comtypes.client.gen_dir, str)  # pyright: ignore[reportUnknownMemberType]
+        assert isinstance(comtypes.client.gen_dir, str)  # pyrefly: ignore[unknown-attribute-access]
         assert comtypes.client.gen_dir.endswith("site-packages\\comtypes\\gen")
 
         # do not want to save any files in the site-packages/comtypes/gen directory
@@ -188,9 +188,9 @@ def test_generate_com_wrapper() -> None:
         assert comtypes.client.gen_dir.endswith("site-packages\\comtypes\\gen")
 
         # a non-LoadLib object should still raise an error
-        for obj in [{}, None, True]:  # type: ignore[var-annotated] # pyright: ignore[reportUnknownVariableType]
+        for obj in [{}, None, True]:  # pyrefly: ignore[implicit-any-empty-container]
             with pytest.raises((AttributeError, TypeError)):
-                _ = utils.generate_com_wrapper(obj)
+                _ = utils.generate_com_wrapper(obj)  # pyrefly: ignore[partially-unknown-type]
 
         assert comtypes.client.gen_dir.endswith("site-packages\\comtypes\\gen")
 

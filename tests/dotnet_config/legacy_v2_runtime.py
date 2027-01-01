@@ -1,7 +1,7 @@
 import sys
 from pathlib import Path
 
-import clr  # type: ignore[import-untyped] # pyright: ignore[reportUnusedImport,reportMissingTypeStubs] # noqa: F401
+import clr  # noqa: F401
 
 from msl.loadlib import IS_PYTHON_64BIT, LoadLibrary
 

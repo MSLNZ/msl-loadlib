@@ -22,12 +22,13 @@ See https://hatch.pypa.io/latest/plugins/builder/custom/
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, Callable
+from typing import TYPE_CHECKING
 
 from hatchling.builders.wheel import WheelBuilder
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
+    from typing import Any, Callable
 
     from hatchling.builders.plugin.interface import IncludedFile
 
@@ -115,7 +116,7 @@ class CustomWheelBuilder(WheelBuilder):
         build_data["tag"] = "py3-none-win_amd64"
         return self.build_standard(directory, **build_data)
 
-    def get_version_api(self) -> dict[str, Callable[..., str]]:
+    def get_version_api(self) -> dict[str, Callable[..., str]]:  # ty: ignore[missing-override-decorator]
         """Overrides abstractmethod BuilderInterface.get_version_api()."""
         return {
             "linux_aarch64": self.build_linux_aarch64,
@@ -130,7 +131,7 @@ class CustomWheelBuilder(WheelBuilder):
             "win_amd64": self.build_win_amd64,
         }
 
-    def recurse_included_files(self) -> Iterable[IncludedFile]:
+    def recurse_included_files(self) -> Iterable[IncludedFile]:  # ty: ignore[missing-override-decorator]
         """Overrides WheelBuilder.recurse_included_files()."""
         for file in super().recurse_project_files():
             if file.path.endswith(versions[self.current_api]):

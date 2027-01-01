@@ -6,7 +6,7 @@ if Server32.is_interpreter():
     skipif_no_server32 = Mock()
     print("mock skipif_no_server32")  # noqa: T201
 else:
-    from conftest import skipif_no_server32  # type: ignore[assignment]
+    from conftest import skipif_no_server32
 
 
 class HangsForever(Server32):
@@ -23,7 +23,7 @@ class HangsForever(Server32):
 
 
 @skipif_no_server32
-def test_instantiating() -> None:  # type: ignore[misc]
+def test_instantiating() -> None:
     import pytest  # noqa: PLC0415
 
     class Issue24(Client64):

@@ -68,9 +68,9 @@ test = [
     "pytest-cov>=5.0.0",
 ]
 type = [
-    "basedpyright>=1.28.1",
     "hatchling>=1.27.0",
-    "mypy>=1.14.1",
+    "pyrefly>=1.5.3",
+    "ty>=1.5.0",
 ]
 dev = [
     "comtypes>=1.4.10; sys_platform=='win32'",
@@ -157,40 +157,19 @@ include_namespace_packages = true
 directory = ".cache/coverage"
 title = "MSL-LoadLib coverage report"
 
-[tool.mypy]
-cache_dir = ".cache/mypy"
-platform = "win32"
-strict = true
-strict_bytes = true
-mypy_path = "src"
-namespace_packages = true
-explicit_package_bases = true
-allow_redefinition = false
-allow_untyped_globals = false
-disallow_any_decorated = true
-disallow_any_explicit = false  # true
-disallow_any_expr = false  # true
-disallow_any_unimported = true
-ignore_missing_imports = false
-implicit_optional = false
-local_partial_types = true
-scripts_are_modules = true
-warn_no_return = true
-warn_unreachable = true
+[tool.pyrefly]
+preset = "all"
+search-path = ["."]
 
-[tool.basedpyright]
-failOnWarnings = true
-typeCheckingMode = "recommended"
-useLibraryCodeForTypes = false
-pythonPlatform = "Windows"
-exclude = [
-    "**/.*",
-    "**/__pycache__",
-    "**/_version.py",
-]
-reportAny = false
-reportExplicitAny = false
-reportImplicitOverride = false
+[tool.pyrefly.errors]
+explicit-any = "ignore"
+explicit-any-use = "ignore"
+implicit-bool = "ignore"
+missing-override-decorator = "ignore"  # ty catches these
+
+[tool.ty.rules]
+all = "error"
+unsound-assignment = "ignore"
 
 [tool.ruff]
 cache-dir = ".cache/ruff"

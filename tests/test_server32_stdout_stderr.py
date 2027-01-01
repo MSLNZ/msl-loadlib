@@ -8,7 +8,7 @@ if Server32.is_interpreter():
 
     skipif_no_server32 = Mock()
 else:
-    from conftest import skipif_no_server32  # type: ignore[assignment]
+    from conftest import skipif_no_server32
 
 
 class Print32(Server32):
@@ -31,12 +31,11 @@ class Print64(Client64):
         super().__init__(__file__, show=show)
 
     def write(self, n: int, *, stdout: bool) -> bool:
-        reply: bool = self.request32("write", n, stdout=stdout)
-        return reply
+        return bool(self.request32("write", n, stdout=stdout))
 
 
 @skipif_no_server32
-def test_shutdown_server32() -> None:  # type: ignore[misc]
+def test_shutdown_server32() -> None:
     p = Print64(show=True)
     stdout, stderr = p.shutdown_server32()
     assert stdout.read().rstrip() == b"this is a message"
@@ -51,7 +50,7 @@ def test_shutdown_server32() -> None:  # type: ignore[misc]
 
 
 @skipif_no_server32
-def test_buffer_size_4096() -> None:  # type: ignore[misc]
+def test_buffer_size_4096() -> None:
     # 4096 is the maximum buffer size for a PIPE before the 32-bit server blocks
     n = 4096
     p = Print64(show=False)

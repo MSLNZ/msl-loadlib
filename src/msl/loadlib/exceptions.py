@@ -18,7 +18,7 @@ class ConnectionTimeoutError(OSError):
         self.timeout_message: str = message
         self.reason: str = ""
 
-    def __str__(self) -> str:
+    def __str__(self) -> str:  # ty: ignore[missing-override-decorator]
         """Returns the string representation."""
         if self.reason:
             return f"{self.timeout_message}\n{self.reason}"

@@ -1,3 +1,3 @@
-from msl.loadlib import Server32  # pyright: ignore[reportUnusedImport] # noqa: F401
+from msl.loadlib import Server32  # noqa: F401
 
-_ = 1 + y  # type: ignore[name-defined] # pyright: ignore[reportUndefinedVariable,reportUnknownVariableType] # noqa: F821
+_ = 1 + y  # pyrefly: ignore[unknown-name]  # ty: ignore[unresolved-reference]  # noqa: F821

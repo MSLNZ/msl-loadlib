@@ -2,10 +2,7 @@ import logging
 from ctypes import CDLL
 
 import pytest
-from py4j.java_gateway import (  # type: ignore[import-untyped] # pyright: ignore[reportMissingTypeStubs]
-    JavaGateway,  # pyright: ignore[reportUnknownVariableType]
-    JVMView,  # pyright: ignore[reportUnknownVariableType]
-)
+from py4j.java_gateway import JavaGateway, JVMView
 
 from conftest import IS_LINUX_AARCH64, IS_MAC_ARM64, skipif_arm64, skipif_no_pythonnet, skipif_no_server32
 from msl.examples.loadlib import EXAMPLES_DIR, Cpp64
@@ -23,7 +20,7 @@ def test_raises() -> None:
             pass
 
     with pytest.raises(ValueError, match=r"^Invalid libtype"):  # noqa: SIM117
-        with LoadLibrary(EXAMPLES_DIR / "Trig.class", libtype="invalid"):  # type: ignore[arg-type] # pyright: ignore[reportArgumentType]
+        with LoadLibrary(EXAMPLES_DIR / "Trig.class", libtype="invalid"):  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
             pass
 
 
@@ -41,7 +38,7 @@ def test_cpp() -> None:
     assert library.lib is None
 
     # can still call this (even multiple times)
-    for _ in range(10):  # type: ignore[unreachable]
+    for _ in range(10):
         library.cleanup()
 
     assert "libtype=NoneType" in str(library)
@@ -59,14 +56,14 @@ def test_dotnet() -> None:
         assert library.gateway is None
         assert library.path == path
         assert isinstance(library.lib, DotNet)
-        assert library.lib.DotNetMSL.BasicMath().add_integers(1, 2) == 3  # type: ignore[attr-defined] # pyright: ignore[reportUnknownMemberType,reportAttributeAccessIssue]
+        assert library.lib.DotNetMSL.BasicMath().add_integers(1, 2) == 3  # pyrefly: ignore[missing-attribute]
     assert library.path == path
     assert library.assembly is None
     assert library.gateway is None
     assert library.lib is None
 
     # can still call this (even multiple times)
-    for _ in range(10):  # type: ignore[unreachable]
+    for _ in range(10):
         library.cleanup()
 
     assert "libtype=NoneType" in str(library)
@@ -81,7 +78,7 @@ def test_java(caplog: pytest.LogCaptureFixture) -> None:
         assert isinstance(library.gateway, JavaGateway)
         assert library.path == path
         assert isinstance(library.lib, JVMView)
-        assert library.lib.Trig.cos(0.0) == 1.0
+        assert library.lib.Trig.cos(0.0) == 1.0  # pyrefly: ignore[missing-attribute]
     assert library.path == path
     assert library.assembly is None
     assert library.gateway is None
@@ -111,7 +108,7 @@ def test_client() -> None:
     assert cpp.connection is None
 
     # can still call this (even multiple times)
-    for _ in range(10):  # type: ignore[unreachable]
+    for _ in range(10):
         out, err = cpp.shutdown_server32()
         assert out.closed
         assert err.closed

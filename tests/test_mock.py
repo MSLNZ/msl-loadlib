@@ -17,9 +17,9 @@ if Server32.is_interpreter():
     skipif_no_server32 = Mock()
     default_extension = ""
 else:
-    import pytest  # type: ignore[assignment]
+    import pytest
 
-    from conftest import skipif_no_server32  # type: ignore[assignment]
+    from conftest import skipif_no_server32
     from msl.loadlib._constants import default_extension
 
 
@@ -39,7 +39,8 @@ class Server(Server32):
         self.lib.add.restype = c_int
 
     def add(self, a: int, b: int) -> int:
-        out: int = self.lib.add(a, b)
+        out = self.lib.add(a, b)
+        assert isinstance(out, int)
         return out
 
     def get_kwargs(self) -> dict[str, str]:
@@ -51,7 +52,8 @@ class Client(Client64):
         super().__init__(module32, host=host, **kwargs)
 
     def add(self, a: int, b: int) -> int:
-        reply: int = self.request32("add", a, b)
+        reply = self.request32("add", a, b)
+        assert isinstance(reply, int)
         return reply
 
     def get_kwargs(self) -> dict[str, str]:
@@ -65,9 +67,9 @@ class Client(Client64):
         return reply
 
 
-@skipif_no_server32
-@pytest.mark.parametrize("host", [None, "127.0.0.1"])  # type: ignore[untyped-decorator]
-def test_equivalent(host: str | None) -> None:  # type: ignore[misc]
+@skipif_no_server32  # pyrefly: ignore[partially-unknown-type]
+@pytest.mark.parametrize("host", [None, "127.0.0.1"])  # pyrefly: ignore[partially-unknown-type, untyped-function-decorator]
+def test_equivalent(host: str | None) -> None:
     c = Client(host=host, x=1.2)
     basename = Path(c.lib32_path).name
     if host is None:
@@ -140,8 +142,8 @@ def test_context_manager() -> None:
 
 def test_raises_server32_error() -> None:
     c = Client(host=None)
-    with pytest.raises(Server32Error, match=r"\(see above for more details\)$"):
-        assert c.add(1, [2]) == 3  # type: ignore[arg-type] # pyright: ignore[reportArgumentType]
+    with pytest.raises(Server32Error, match=r"\(see above for more details\)$"):  # pyrefly: ignore[partially-unknown-type]
+        assert c.add(1, [2]) == 3  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
 
     stdout, stderr = c.shutdown_server32()
     assert len(stdout.read()) == 0
@@ -153,10 +155,10 @@ def test_raises_server32_error() -> None:
 def test_no_server32_subclass() -> None:
     mod = Path(__file__).parent / "bad_servers" / "no_server32_subclass.py"
     match = r"no_server32_subclass.py' does not contain a class that is a subclass of Server32$"
-    with pytest.raises(AttributeError, match=match):
+    with pytest.raises(AttributeError, match=match):  # pyrefly: ignore[partially-unknown-type]
         _ = Client(module32=mod)
 
 
 def test_module_not_found() -> None:
-    with pytest.raises(ModuleNotFoundError):
+    with pytest.raises(ModuleNotFoundError):  # pyrefly: ignore[partially-unknown-type]
         _ = Client(module32="does_not_exist")

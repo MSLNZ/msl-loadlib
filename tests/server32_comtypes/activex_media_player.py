@@ -16,16 +16,19 @@ class ActiveX(Server32):
         self._a: Application = Application()
 
     def this(self) -> bool:
-        enabled: bool = self.lib.IsSoundCardEnabled()
+        enabled = self.lib.IsSoundCardEnabled()
+        assert isinstance(enabled, bool)
         return enabled
 
     def reload(self) -> bool:
-        enabled: bool = self._a.load(prog_id).IsSoundCardEnabled()
+        enabled = self._a.load(prog_id).IsSoundCardEnabled()
+        assert isinstance(enabled, bool)
         return enabled
 
     @staticmethod
     def load_library() -> bool:
-        enabled: bool = LoadLibrary(prog_id, "activex").lib.IsSoundCardEnabled()
+        enabled = LoadLibrary(prog_id, "activex").lib.IsSoundCardEnabled()
+        assert isinstance(enabled, bool)
         return enabled
 
     def error1(self) -> str:

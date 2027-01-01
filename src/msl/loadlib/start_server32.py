@@ -142,22 +142,22 @@ def main() -> int:  # noqa: C901, PLR0911, PLR0912, PLR0915
                     )
                     print(err, file=sys.stderr)
                     return -1
-        os.added_dll_directories = dll_dirs  # type: ignore[attr-defined] # pyright: ignore[reportAttributeAccessIssue]
+        os.added_dll_directories = dll_dirs  # pyrefly: ignore[missing-attribute]  # ty: ignore[missing-attribute]
 
     if args.interactive:
         import builtins  # noqa: PLC0415
 
         class Quitter:
-            def __repr__(self) -> str:
+            def __repr__(self) -> str:  # ty: ignore[missing-override-decorator]
                 ctrl = '"Ctrl-Z then Enter"' if sys.platform == "win32" else "Ctrl-D (i.e., EOF)"
                 return f"Use exit(), quit() or {ctrl} to exit the 32-bit server console"
 
-            def __call__(self, *args, **kwargs):  # type: ignore[no-untyped-def] # pyright: ignore[reportMissingParameterType,reportUnknownParameterType] # noqa: ANN002, ANN003, ANN204, ARG002
+            def __call__(self, *args: object, **kwargs: object) -> None:  # noqa: ARG002
                 raise SystemExit
 
         quitter = Quitter()
-        builtins.exit = quitter  # type: ignore[assignment]
-        builtins.quit = quitter  # type: ignore[assignment]
+        builtins.exit = quitter  # pyrefly: ignore[bad-assignment]  # ty: ignore[invalid-assignment]
+        builtins.quit = quitter  # pyrefly: ignore[bad-assignment]  # ty: ignore[invalid-assignment]
 
         locs = {k: v for k, v in globals().items() if k.startswith("_")}
         locs["__doc__"] = "Interactive console for the 32-bit server (msl-loadlib)."
@@ -208,13 +208,13 @@ def main() -> int:  # noqa: C901, PLR0911, PLR0912, PLR0915
 
     f = os.path.join(tempfile.gettempdir(), f"msl-loadlib-{args.host}-{args.port}.txt")  # noqa: PTH118
     with open(f, mode="w") as fp:  # noqa: PTH123
-        _ = fp.write(f"{os.getpid()}\n{sys._MEIPASS}")  # type: ignore[attr-defined] # pyright: ignore[reportAttributeAccessIssue,reportUnknownMemberType] # noqa: SLF001
+        _ = fp.write(f"{os.getpid()}\n{sys._MEIPASS}")  # pyrefly: ignore[missing-attribute]  # ty: ignore[missing-attribute]  # noqa: SLF001
 
     try:
         mod = importlib.import_module(args.module)
     except ImportError as e:
         # ignore the folders from the unfrozen application
-        paths = "\n  ".join(item for item in sys.path if not item.startswith(sys._MEIPASS))  # type: ignore[attr-defined] # pyright: ignore[reportAttributeAccessIssue,reportUnknownArgumentType,reportUnknownMemberType] # noqa: SLF001
+        paths = "\n  ".join(item for item in sys.path if not item.startswith(sys._MEIPASS))  # pyrefly: ignore[missing-attribute]  # ty: ignore[missing-attribute]  # noqa: SLF001
         err = (
             f"ImportError: {e}\n"
             f"The missing module must be in sys.path (see the --append-sys-path option)\n"

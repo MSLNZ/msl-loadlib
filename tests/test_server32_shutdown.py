@@ -8,7 +8,7 @@ if Server32.is_interpreter():
 
     skipif_no_server32 = Mock()
 else:
-    from conftest import skipif_no_server32  # type: ignore[assignment]
+    from conftest import skipif_no_server32
 
 
 class ShutdownHangs(Server32):
@@ -17,15 +17,16 @@ class ShutdownHangs(Server32):
         super().__init__(path, "cdll", host, port)
 
     def add(self, x: int, y: int) -> int:
-        result: int = self.lib.add(x, y)
+        result = self.lib.add(x, y)
+        assert isinstance(result, int)
         return result
 
-    def shutdown_handler(self) -> None:
+    def shutdown_handler(self) -> None:  # ty: ignore[missing-override-decorator]
         time.sleep(999)
 
 
 @skipif_no_server32
-def test_killed() -> None:  # type: ignore[misc]
+def test_killed() -> None:
     import pytest  # noqa: PLC0415
 
     class Hangs(Client64):
@@ -33,7 +34,8 @@ def test_killed() -> None:  # type: ignore[misc]
             super().__init__(__file__)
 
         def add(self, x: int, y: int) -> int:
-            reply: int = self.request32("add", x, y)
+            reply = self.request32("add", x, y)
+            assert isinstance(reply, int)
             return reply
 
     with Hangs() as hangs:
@@ -43,4 +45,4 @@ def test_killed() -> None:  # type: ignore[misc]
 
         assert len(warn_info.list) == 1
         assert warn_info.list[0].filename == __file__
-        assert warn_info.list[0].lineno == 42  # occurs at hangs.shutdown_server32 above
+        assert warn_info.list[0].lineno == 44  # occurs at hangs.shutdown_server32 above

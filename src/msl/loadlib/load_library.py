@@ -21,6 +21,7 @@ from .utils import (
 )
 
 if TYPE_CHECKING:
+    from types import ModuleType
     from typing import Any
 
     from .activex import Application
@@ -33,7 +34,7 @@ if TYPE_CHECKING:
     else:
         from typing import TypeVar
 
-        Self = TypeVar("Self", bound="LoadLibrary")  # pyright: ignore[reportUnreachable]
+        Self = TypeVar("Self", bound="LoadLibrary")
 
 
 _LIBTYPES: set[str] = {"cdll", "windll", "oledll", "net", "clr", "java", "com", "activex"}
@@ -141,10 +142,10 @@ class LoadLibrary:
 
         # assume a default extension if no extension was provided
         _, ext = os.path.splitext(path)
-        if not ext and _libtype not in {"java", "com", "activex"}:
+        if (len(ext) == 0) and (_libtype not in {"java", "com", "activex"}):
             _path += default_extension
 
-        self._path: str
+        self._path: str = ""
         if _libtype not in {"com", "activex"}:
             file = os.path.abspath(_path)
             if os.path.isfile(file):
@@ -214,18 +215,13 @@ class LoadLibrary:
                 msg = "Cannot load a Java file because Py4J is not installed.\nRun: pip install py4j"
                 raise OSError(msg)
 
-            from py4j.java_gateway import (  # type: ignore[import-untyped] # pyright: ignore[reportMissingTypeStubs]  # noqa: PLC0415
-                GatewayParameters,  # pyright: ignore[reportUnknownVariableType]
-                JavaGateway,  # pyright: ignore[reportUnknownVariableType]
-            )
-            from py4j.version import (  # type: ignore[import-untyped] # pyright: ignore[reportMissingTypeStubs]  # noqa: PLC0415
-                __version__,  # pyright: ignore[reportUnknownVariableType]
-            )
+            from py4j.java_gateway import GatewayParameters, JavaGateway  # noqa: PLC0415
+            from py4j.version import __version__  # noqa: PLC0415
 
             # find the py4j*.jar file (needed to import the py4j.GatewayServer on the Java side)
             filename = f"py4j{__version__}.jar"
             py4j_jar = os.environ.get("PY4J_JAR", "")
-            if py4j_jar:
+            if len(py4j_jar) > 0:
                 if not os.path.isfile(py4j_jar) or os.path.basename(py4j_jar) != filename:
                     msg = (
                         f"A PY4J_JAR environment variable exists, "
@@ -278,26 +274,26 @@ class LoadLibrary:
 
             self._gateway = JavaGateway(gateway_parameters=gp, **kwargs)
 
-            self._lib = self._gateway.jvm  # pyright: ignore[reportUnknownMemberType]
+            self._lib = self._gateway.jvm
 
         elif _libtype in {"net", "clr"}:
             if not is_pythonnet_installed():
                 msg = "Cannot load a .NET Assembly because pythonnet is not installed.\nRun: pip install pythonnet"
                 raise OSError(msg)
 
-            import clr  # type: ignore[import-untyped] # pyright: ignore[reportMissingTypeStubs]  # noqa: PLC0415
-            import System  # type: ignore[import-not-found] # pyright: ignore[reportMissingImports]  # noqa: PLC0415
+            import clr  # noqa: PLC0415
+            import System  # pyrefly: ignore[missing-import]  # ty: ignore[import-not-found]  # noqa: PLC0415
 
-            dotnet = {"System": System}
+            dotnet: dict[str, ModuleType] = {"System": System}
 
             # the library must be available in sys.path
             head, tail = os.path.split(self._path)
             sys.path.insert(0, head)
 
-            System: Any  # type: ignore[no-redef] # noqa: N806  # cSpell: ignore redef
+            System: Any  # noqa: N806
             try:  # noqa: SIM105
                 # don't include the library extension
-                clr.AddReference(os.path.splitext(tail)[0])  # pyright: ignore[reportUnknownMemberType]
+                clr.AddReference(os.path.splitext(tail)[0])  # pyrefly: ignore[missing-attribute]  # ty: ignore[missing-attribute]
             except (System.IO.FileNotFoundException, System.IO.FileLoadException):
                 # The file must exist since its existence is checked above.
                 # There must be another reason why loading the DLL raises this
@@ -324,7 +320,7 @@ class LoadLibrary:
                 # " Mixed mode assembly is built against version 'v2.0.50727' of the
                 #  runtime and cannot be loaded in the 4.0 runtime without additional
                 #  configuration information. "
-                if str(err).startswith("Mixed mode assembly is built against version"):
+                if str(err).startswith("Mixed mode assembly is built against version"):  # pyrefly: ignore[unknown-argument-type]
                     py_exe = sys.executable
                     if sys.prefix != sys.base_prefix:
                         # Python is running in a venv/virtualenv
@@ -343,8 +339,8 @@ class LoadLibrary:
             except Exception as e:  # noqa: BLE001
                 logger.error(e)
                 logger.error("The LoaderExceptions are:")
-                for item in e.LoaderExceptions:  # type: ignore[attr-defined] # pyright: ignore[reportUnknownMemberType,reportAttributeAccessIssue,reportUnknownVariableType]
-                    logger.error("  %s", item.Message)  # pyright: ignore[reportUnknownMemberType,reportUnknownArgumentType]
+                for item in e.LoaderExceptions:  # pyrefly: ignore[missing-attribute]  # ty: ignore[missing-attribute]
+                    logger.error("  %s", item.Message)  # pyrefly: ignore[unknown-from-error]
             else:
                 for t in types:
                     try:
@@ -369,9 +365,9 @@ class LoadLibrary:
         if hasattr(self, "_gateway"):
             self.cleanup()
 
-    def __repr__(self) -> str:
+    def __repr__(self) -> str:  # ty: ignore[missing-override-decorator]
         """Returns the string representation."""
-        lib_name: str = self._lib.__class__.__name__
+        lib_name = str(self._lib.__class__.__name__)
         return f"<{self.__class__.__name__} libtype={lib_name} path={self._path}>"
 
     def __enter__(self: Self) -> Self:  # noqa: PYI019
@@ -408,7 +404,7 @@ class LoadLibrary:
             self._gateway.shutdown()
             self._gateway = None
             logger.debug("shutdown Py4J.GatewayServer")
-        if self._app:
+        if self._app is not None:
             self._app.close()
             self._app = None
             logger.debug("close ActiveX application")
@@ -473,6 +469,6 @@ class DotNet:
         self._path: str = path
         self.__dict__.update(items)
 
-    def __repr__(self) -> str:
+    def __repr__(self) -> str:  # ty: ignore[missing-override-decorator]
         """Returns the string representation."""
         return f"<.NET path={self._path}>"

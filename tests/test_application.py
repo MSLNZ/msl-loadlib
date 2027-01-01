@@ -121,27 +121,27 @@ def test_menu() -> None:  # noqa: PLR0915
     assert c.text == "C"
 
     assert group.checked is None
-    assert a.checked is False
+    assert a.checked is False  # pyrefly: ignore[unnecessary-comparison]
     assert b.checked is False
     assert c.checked is False
 
     group.checked = a
     assert group.checked is a
-    assert a.checked is True
-    assert b.checked is False  # type: ignore[unreachable]
-    assert c.checked is False
+    assert a.checked is True  # pyrefly: ignore[unnecessary-comparison]
+    assert b.checked is False  # pyrefly: ignore[unnecessary-comparison]
+    assert c.checked is False  # pyrefly: ignore[unnecessary-comparison]
 
     group.checked = b
     assert group.checked is b
     assert a.checked is False
-    assert b.checked is True
-    assert c.checked is False
+    assert b.checked is True  # pyrefly: ignore[unnecessary-comparison]
+    assert c.checked is False  # pyrefly: ignore[unnecessary-comparison]
 
     group.checked = c
     assert group.checked is c
     assert a.checked is False
     assert b.checked is False
-    assert c.checked is True
+    assert c.checked is True  # pyrefly: ignore[unnecessary-comparison]
 
     group.checked = None
     assert group.checked is None

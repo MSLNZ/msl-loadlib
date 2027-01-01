@@ -448,7 +448,7 @@ try:
     class WNDCLASSEXW(ctypes.Structure):
         """Contains window class information."""
 
-        _fields_ = (  # pyright: ignore[reportUnannotatedClassAttribute]
+        _fields_ = (
             ("cbSize", wt.UINT),
             ("style", wt.UINT),
             ("lpfnWndProc", WNDPROC),
@@ -463,10 +463,10 @@ try:
             ("hIconSm", wt.HICON),
         )
 
-    def _err_check(result, func, arguments):  # type: ignore[no-untyped-def] # pyright: ignore[reportUnknownParameterType, reportMissingParameterType, reportUnusedParameter]  # noqa: ANN001, ANN202, ARG001
+    def _err_check(result: Any, func: Any, arguments: Any) -> Any:  # pyrefly: ignore[unused-parameter]  # noqa: ARG001
         if not result:
             raise ctypes.WinError()
-        return result  # pyright: ignore[reportUnknownVariableType]
+        return result
 
     kernel32.GetModuleHandleW.restype = wt.HMODULE
     kernel32.GetModuleHandleW.argtypes = [wt.LPCWSTR]
@@ -602,10 +602,11 @@ def _create_window(  # noqa: PLR0913
     param: int | None = None,
 ) -> int:
     """Create a new Window and return the handle."""
-    ret: int = user32.CreateWindowExW(
-        ex_style, class_name, window_name, style, x, y, width, height, parent, menu, instance, param
+    return int(
+        user32.CreateWindowExW(
+            ex_style, class_name, window_name, style, x, y, width, height, parent, menu, instance, param
+        )
     )
-    return ret
 
 
 class Icon:
@@ -630,13 +631,13 @@ class Icon:
             raise ValueError(msg)
 
         if hinstance is None:
-            hinstance = kernel32.GetModuleHandleW(None)
+            hinstance = int(kernel32.GetModuleHandleW(None))
 
         self._file: str = os.fsdecode(file)
         self._index: int = index
         self._hicon = shell32.ExtractIconW(hinstance, file, index)
 
-    def __repr__(self) -> str:
+    def __repr__(self) -> str:  # ty: ignore[missing-override-decorator]
         """Returns the string representation."""
         return f"<Icon file={self._file!r}, index={self._index}>"
 
@@ -681,20 +682,20 @@ class MenuItem:
 
         _maybe_append_item_to_menu(self)
 
-    def __eq__(self, other: object) -> bool:
+    def __eq__(self, other: object) -> bool:  # ty: ignore[missing-override-decorator]
         """Checks for equal id's."""
         if isinstance(other, MenuItem):
             return self._id == other._id
         return NotImplemented
 
-    def __hash__(self) -> int:
+    def __hash__(self) -> int:  # ty: ignore[missing-override-decorator]
         """Return the hash value for the ID.
 
         !!! note "Added in version 1.1"
         """
         return hash(self._id)
 
-    def __repr__(self) -> str:
+    def __repr__(self) -> str:  # ty: ignore[missing-override-decorator]
         """Returns the string representation."""
         return f"<MenuItem id={self._id}, text={self._text!r}, checked={self._checked}, data={self.data!r}>"
 
@@ -724,7 +725,7 @@ class MenuItem:
         previous = user32.CheckMenuItem(self._hmenu, self._id, state)
         if previous == -1:
             raise ctypes.WinError()
-        self._checked = bool(value)
+        self._checked = value
 
     @property
     def flags(self) -> int:
@@ -787,7 +788,7 @@ class MenuGroup:
         """
         return sum(1 for _ in self)
 
-    def __repr__(self) -> str:
+    def __repr__(self) -> str:  # ty: ignore[missing-override-decorator]
         """Returns the string representation."""
         n = len(self)
         s = "" if n == 1 else "s"
@@ -901,11 +902,11 @@ class Menu:
             menu_group: A group of menu items.
         """
         # all future item's appended to the group will have the same hmenu value
-        menu_group._hmenu = hmenu  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
+        menu_group._hmenu = hmenu  # noqa: SLF001
 
         # use menu_group._items to include the group's separator's
-        for item in menu_group._items:  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
-            item._hmenu = hmenu  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
+        for item in menu_group._items:  # pyrefly: ignore[protected-access]  # noqa: SLF001
+            item._hmenu = hmenu  # noqa: SLF001
             _maybe_append_item_to_menu(item)
 
     def append_separator(self, hmenu: int) -> None:
@@ -926,7 +927,7 @@ class Menu:
             The handle to the popup menu that was created.
         """
         flags = MenuFlag.STRING | MenuFlag.POPUP
-        h: int = user32.CreatePopupMenu()
+        h = int(user32.CreatePopupMenu())
         user32.AppendMenuW(self._hmenu, flags, h, text)
         return h
 
@@ -1049,8 +1050,7 @@ class Application:
             user32.PostQuitMessage(0)
             return 0
 
-        ret: int = user32.DefWindowProcW(hwnd, message, w_param, l_param)
-        return ret
+        return int(user32.DefWindowProcW(hwnd, message, w_param, l_param))
 
     def add_message_handler(self, handler: Callable[[int, int, int, int], None]) -> None:
         """Add a custom handler for processing window messages.
@@ -1133,11 +1133,8 @@ class Application:
         try:
             window_name = str(comtypes.GUID.from_progid(activex_id))
         except (TypeError, OSError):
-            window_name = None
-
-        if not window_name:
             msg = f"Cannot find an ActiveX library with ID {activex_id!r}"
-            raise OSError(msg)
+            raise OSError(msg) from None
 
         if parent is None:
             parent = self._hwnd
@@ -1155,7 +1152,7 @@ class Application:
             instance=kernel32.GetModuleHandleW(None),
         )
 
-        unknown = ctypes.POINTER(comtypes.IUnknown)()  # pyright: ignore[reportDeprecated]
+        unknown = ctypes.POINTER(comtypes.IUnknown)()
         ret = atl.AtlAxGetControl(hwnd, ctypes.byref(unknown))
         if ret != 0:
             msg = f"AtlAxGetControl {ctypes.WinError()}"
@@ -1192,8 +1189,7 @@ class Application:
         Returns:
             An indication of how the message box was closed.
         """
-        ret: int = user32.MessageBoxExW(hwnd, text, title, options, language_id)
-        return ret
+        return int(user32.MessageBoxExW(hwnd, text, title, options, language_id))
 
     @staticmethod
     def run() -> None:
@@ -1289,4 +1285,4 @@ class Application:
             timeout: The number of seconds to wait for events to occur.
         """
         assert client is not None  # noqa: S101
-        client.PumpEvents(timeout)
+        _ = client.PumpEvents(timeout)

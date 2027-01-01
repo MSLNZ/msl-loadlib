@@ -7,7 +7,7 @@ if Server32.is_interpreter():
 
     skipif_no_server32 = Mock()
 else:
-    from conftest import skipif_no_server32  # type: ignore[assignment]
+    from conftest import skipif_no_server32
 
 
 class Running32(Server32):
@@ -24,16 +24,18 @@ class Running64(Client64):
         super().__init__(__file__)
 
     def interpreter(self) -> bool:
-        reply: bool = self.request32("interpreter")
+        reply = self.request32("interpreter")
+        assert isinstance(reply, bool)
         return reply
 
     def is_interpreter(self) -> bool:
-        reply: bool = self.request32("is_interpreter")
+        reply = self.request32("is_interpreter")
+        assert isinstance(reply, bool)
         return reply
 
 
 @skipif_no_server32
-def test_is_interpreter() -> None:  # type: ignore[misc]
+def test_is_interpreter() -> None:
     with Running64() as r:
         interpreter = r.interpreter()
         assert isinstance(interpreter, bool)

@@ -12,7 +12,7 @@ from typing import Callable
 import pytest
 
 try:
-    import clr  # type: ignore[import-untyped]  # pyright: ignore[reportMissingTypeStubs]
+    import clr
 except (ImportError, RuntimeError):
     clr = None
 

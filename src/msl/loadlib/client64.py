@@ -172,7 +172,7 @@ class Client64:
         except AttributeError:
             pass
 
-    def __repr__(self) -> str:
+    def __repr__(self) -> str:  # ty: ignore[missing-override-decorator]
         """Returns the string representation."""
         lib = Path(self._client.lib32_path).name
         if self._client.host is None:
@@ -294,7 +294,7 @@ class _HTTPClient:
         if getattr(sys, "frozen", False):
             # PyInstaller location for data files
             if hasattr(sys, "_MEIPASS"):
-                dirs.append(Path(sys._MEIPASS))  # pyright: ignore[reportAttributeAccessIssue,reportUnknownArgumentType,reportUnknownMemberType] # noqa: SLF001
+                dirs.append(Path(sys._MEIPASS))  # pyrefly: ignore[unknown-argument-type, unknown-attribute-access]  # noqa: SLF001
 
             # cx_Freeze location for data files
             dirs.append(Path(sys.executable).parent)

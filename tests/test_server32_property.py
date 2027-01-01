@@ -10,7 +10,7 @@ if Server32.is_interpreter():
 
     skipif_no_server32 = Mock()
 else:
-    from conftest import skipif_no_server32  # type: ignore[assignment]
+    from conftest import skipif_no_server32
 
 
 class Property32(Server32):
@@ -24,7 +24,8 @@ class Property32(Server32):
 
     def subtract(self, a: float, b: float) -> float:
         self.lib.subtract.restype = c_float
-        result: float = self.lib.subtract(c_float(a), c_float(b))
+        result = self.lib.subtract(c_float(a), c_float(b))
+        assert isinstance(result, float)
         return result
 
     @property
@@ -48,16 +49,19 @@ class Property64(Client64):
         self.three: int = self.request32("three")
 
     def add(self, a: int, b: int) -> int:
-        reply: int = self.request32("add", a, b)
+        reply = self.request32("add", a, b)
+        assert isinstance(reply, int)
         return reply
 
     def subtract(self, a: float, b: float) -> float:
-        reply: float = self.request32("subtract", a, b)
+        reply = self.request32("subtract", a, b)
+        assert isinstance(reply, float)
         return reply
 
     @property
     def seven(self) -> int:
-        reply: int = self.request32("seven")
+        reply = self.request32("seven")
+        assert isinstance(reply, int)
         return reply
 
     @property
@@ -67,7 +71,8 @@ class Property64(Client64):
 
     @property
     def foo(self) -> int:
-        reply: int = self.request32("foo")
+        reply = self.request32("foo")
+        assert isinstance(reply, int)
         return reply
 
     def multiple(self) -> tuple[int, str, complex]:
@@ -76,7 +81,7 @@ class Property64(Client64):
 
 
 @skipif_no_server32
-def test_request_property() -> None:  # type: ignore[misc]
+def test_request_property() -> None:
     import pytest  # noqa: PLC0415
 
     with Property64() as p:

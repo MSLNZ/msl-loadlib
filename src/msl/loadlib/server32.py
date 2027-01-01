@@ -22,7 +22,7 @@ from ._constants import IS_WINDOWS, server_filename
 from .load_library import LoadLibrary
 
 if TYPE_CHECKING:
-    from typing import Any
+    from typing import Any, ClassVar
 
     from .activex import Application
     from .typing import LibType, PathLike, Server32Subclass
@@ -64,7 +64,7 @@ class Server32(HTTPServer):
         self._assembly: Any = self._library.assembly
         self._lib: Any = self._library.lib
         self._path: str = self._library.path
-        super().__init__((host, int(port)), _RequestHandler, bind_and_activate=False)
+        super().__init__((host, int(port)), _RequestHandler, bind_and_activate=False)  # pyrefly: ignore[unnecessary-type-conversion]
 
     @property
     def application(self) -> Application | None:
@@ -247,18 +247,18 @@ class Server32(HTTPServer):
 class _RequestHandler(BaseHTTPRequestHandler):
     """Handles a request that was sent to the 32-bit server."""
 
-    pickle_protocol: int = 5
-    pickle_file: str = ""
-    server: Server32Subclass  # type: ignore[assignment]  # pyright: ignore[reportIncompatibleVariableOverride]
+    pickle_protocol: ClassVar[int] = 5
+    pickle_file: ClassVar[str] = ""
+    server: Server32Subclass  # pyrefly: ignore[bad-override, uninitialized-instance-variable]  # ty: ignore[incompatible-attribute-override]
 
     def do_GET(self) -> None:
         """Handle a GET request."""
         try:
             if self.path == METADATA:
-                response = {  # pyright: ignore[reportUnknownVariableType]
+                response = {
                     "path": self.server.path,
                     "pid": os.getpid(),
-                    "unfrozen_dir": sys._MEIPASS,  # type: ignore[attr-defined] # pyright: ignore[reportAttributeAccessIssue, reportUnknownMemberType] # noqa: SLF001
+                    "unfrozen_dir": sys._MEIPASS,  # pyrefly: ignore[missing-attribute]  # ty: ignore[missing-attribute]  # noqa: SLF001
                 }
             else:
                 with open(_RequestHandler.pickle_file, mode="rb") as f:  # noqa: PTH123
@@ -266,7 +266,7 @@ class _RequestHandler(BaseHTTPRequestHandler):
                     kwargs = pickle.load(f)  # noqa: S301
 
                 attr = getattr(self.server, self.path)
-                response = attr(*args, **kwargs) if callable(attr) else attr
+                response: Any = attr(*args, **kwargs) if callable(attr) else attr
 
             with open(_RequestHandler.pickle_file, mode="wb") as f:  # noqa: PTH123
                 pickle.dump(response, f, protocol=_RequestHandler.pickle_protocol)
@@ -276,12 +276,12 @@ class _RequestHandler(BaseHTTPRequestHandler):
 
         except:  # noqa: E722
             exc_type, exc_value, exc_traceback = sys.exc_info()
-            name = exc_type.__name__ if exc_type else "Exception"
+            name = exc_type.__name__ if exc_type is not None else "Exception"
             tb_list = traceback.extract_tb(exc_traceback)
             tb = tb_list[min(len(tb_list) - 1, 1)]  # get the Server32 subclass exception
             response = {"name": name, "value": str(exc_value)}
             traceback_ = f"  File {tb[0]!r}, line {tb[1]}, in {tb[2]}"
-            if tb[3]:
+            if tb[3] is not None:
                 traceback_ += f"\n    {tb[3]}"
             response["traceback"] = traceback_
             self.send_response(ERROR)
@@ -295,7 +295,7 @@ class _RequestHandler(BaseHTTPRequestHandler):
             threading.Thread(target=self.server.shutdown).start()
         else:  # the pickle info
             match = re.match(r"protocol=(\d+)&path=(.*)", self.path)
-            if match:
+            if match is not None:
                 _RequestHandler.pickle_protocol = int(match.group(1))
                 _RequestHandler.pickle_file = match.group(2)
                 code = OK
@@ -304,7 +304,7 @@ class _RequestHandler(BaseHTTPRequestHandler):
             self.send_response(code)
             self.end_headers()
 
-    def log_message(self, fmt: str, *args: Any) -> None:  # pyright: ignore[reportIncompatibleMethodOverride]
+    def log_message(self, format: str, *args: Any) -> None:  # ty: ignore[missing-override-decorator]  # noqa: A002
         """Overrides: http.server.BaseHTTPRequestHandler.log_message.
 
         Ignore all log messages from being displayed in `sys.stdout`.

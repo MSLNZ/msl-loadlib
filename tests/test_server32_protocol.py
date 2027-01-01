@@ -10,7 +10,7 @@ if Server32.is_interpreter():
 
     skipif_no_server32 = Mock()
 else:
-    from conftest import skipif_no_server32  # type: ignore[assignment]
+    from conftest import skipif_no_server32
 
 
 class Bounce32(Server32):
@@ -31,7 +31,7 @@ class Bounce64(Client64):
 
 
 @skipif_no_server32
-def test_protocol() -> None:  # type: ignore[misc]
+def test_protocol() -> None:
     import pytest  # noqa: PLC0415
 
     args = (None, True, False, 1, -2.0, 5 - 6j, [1, [2.0, "hello"]], {"one": "1", "two": 2})

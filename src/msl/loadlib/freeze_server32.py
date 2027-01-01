@@ -100,16 +100,17 @@ def main(  # noqa: C901, PLR0912, PLR0913, PLR0915
         return
 
     try:
-        from PyInstaller import (  # type: ignore[import-untyped] # pyright: ignore[reportMissingModuleSource]  # noqa: PLC0415
+        from PyInstaller import (  # pyrefly: ignore[missing-import]  # ty: ignore[import-not-found]  # noqa: PLC0415
             __version__ as pyinstaller_version,
         )
     except ImportError:
         print(
-            "ERROR! PyInstaller must be installed to create the server, run:\npip install pyinstaller", file=sys.stderr
+            "ERROR! PyInstaller must be installed to create the server, run:\npip install pyinstaller",
+            file=sys.stderr,
         )
         return
 
-    if spec and (imports or data):
+    if (spec is not None) and (imports or data):
         print("ERROR! Cannot specify a spec file and imports/data", file=sys.stderr)
         return
 
@@ -175,6 +176,7 @@ def main(  # noqa: C901, PLR0912, PLR0913, PLR0915
         cmd.extend(_get_standard_modules(keep_tk=keep_tk))
 
         if data:
+            assert isinstance(pyinstaller_version, str)  # noqa: S101
             major, *_ = pyinstaller_version.split(".")
             sep = os.pathsep if int(major) < 6 else ":"  # noqa: PLR2004
 
@@ -210,7 +212,7 @@ def main(  # noqa: C901, PLR0912, PLR0913, PLR0915
     if imports and ("pythonnet" in imports):
         _ = check_dot_net_config(server_path)
 
-    if keep_spec and not spec:
+    if keep_spec and (spec is not None):
         print(f"The following files were saved to {dist_path}\n  {server_filename}")
 
         if Path(f"{server_path}.config").is_file():
@@ -264,6 +266,7 @@ def _get_standard_modules(*, keep_tk: bool) -> list[str]:  # noqa: C901, PLR0912
     # some modules are platform specific and got a
     #   RecursionError: maximum recursion depth exceeded
     # when running this script with PyInstaller 3.3 installed
+    os_ignore_list: list[str]
     if IS_WINDOWS:
         os_ignore_list = ["(Unix)", "(Linux)", "(Linux, FreeBSD)"]
     elif IS_LINUX:
@@ -348,7 +351,7 @@ VSVersionInfo(
     return filename
 
 
-def _cli() -> None:  # pyright: ignore[reportUnusedFunction]
+def _cli() -> None:
     """Main entry point of the console script."""
     import argparse  # noqa: PLC0415
 
@@ -425,7 +428,7 @@ def _cli() -> None:  # pyright: ignore[reportUnusedFunction]
     args = parser.parse_args(sys.argv[1:])
 
     sys.exit(
-        main(  # type: ignore[func-returns-value]
+        main(
             data=args.data,
             dest=args.dest,
             imports=args.imports,

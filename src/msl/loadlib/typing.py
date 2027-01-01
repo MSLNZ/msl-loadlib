@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import os
 from socket import socket as _socket  # noqa: TC003
-from typing import Literal, Protocol, Union  # pyright: ignore[reportDeprecated]
+from typing import Literal, Protocol, Union
 
 LibType = Literal["cdll", "windll", "oledll", "net", "clr", "java", "com", "activex"]
 """Supported library types."""
 
-PathLike = Union[str, bytes, os.PathLike[str], os.PathLike[bytes]]  # pyright: ignore[reportDeprecated]
+PathLike = Union[str, bytes, os.PathLike[str], os.PathLike[bytes]]
 """A [path-like object][]{:target="_blank"}."""
 
 

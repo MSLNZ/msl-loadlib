@@ -20,7 +20,8 @@ def test_sew_eurodrive() -> None:
             super().__init__(Path(__file__).parent / "sew_eurodrive" / "sew32.py")
 
         def do_something(self, value: float) -> float:
-            result: float = self.request32("do_something", value)
+            result = self.request32("do_something", value)
+            assert isinstance(result, float)
             return result
 
     with SEWEuroDrive64() as sew:

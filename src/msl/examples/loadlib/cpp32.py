@@ -314,7 +314,7 @@ class Point(ctypes.Structure):
     ```
     """
 
-    _fields_ = (  # pyright: ignore[reportUnannotatedClassAttribute]
+    _fields_ = (
         ("x", ctypes.c_double),
         ("y", ctypes.c_double),
     )
@@ -323,9 +323,7 @@ class Point(ctypes.Structure):
 class FourPoints(ctypes.Structure):
     """C++ struct that is a fixed size in memory."""
 
-    _fields_ = (  # pyright: ignore[reportUnannotatedClassAttribute]
-        ("points", (Point * 4)),
-    )
+    _fields_ = (("points", (Point * 4)),)
 
     def __init__(self, point1: Point, point2: Point, point3: Point, point4: Point) -> None:
         """C++ struct that is a fixed size in memory.
@@ -362,7 +360,7 @@ class NPoints(ctypes.Structure):
     ```
     """
 
-    _fields_ = (  # pyright: ignore[reportUnannotatedClassAttribute]
+    _fields_ = (
         ("n", ctypes.c_int),
         ("points", ctypes.POINTER(Point)),
     )

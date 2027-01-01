@@ -1,5 +1,3 @@
-# pyright reports a reportUnknownMemberType warning for pytest.approx
-# pyright: reportUnknownMemberType=false
 from __future__ import annotations
 
 import math
@@ -210,17 +208,18 @@ def test_unicode_path() -> None:
             )
 
         def add(self, a: int, b: int) -> int:
-            out: int = self.request32("add", a, b)
+            out = self.request32("add", a, b)
+            assert isinstance(out, int)
             return out
 
     c2 = Cpp64Encoding()
     assert c2.add(-5, 3) == -2
 
     with pytest.raises(loadlib.Server32Error):
-        _ = c2.add("hello", "world")  # type: ignore[arg-type] # pyright: ignore[reportArgumentType]
+        _ = c2.add("hello", "world")  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
 
     try:
-        _ = c2.add("hello", "world")  # type: ignore[arg-type] # pyright: ignore[reportArgumentType]
+        _ = c2.add("hello", "world")  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
     except loadlib.Server32Error as err:
         assert isinstance(str(err), str)  # noqa: PT017
 
@@ -231,7 +230,7 @@ def test_unicode_path() -> None:
 def test_server32_error() -> None:
     assert c is not None
     try:
-        _ = c.add("hello", "world")  # type: ignore[arg-type] # pyright: ignore[reportArgumentType]
+        _ = c.add("hello", "world")  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
     except loadlib.Server32Error as err:
         assert err.name == "ArgumentError"  # noqa: PT017
         assert "argument 1: TypeError:" in err.value  # noqa: PT017
@@ -281,7 +280,8 @@ def test_comtypes_shell32() -> None:
             )
 
         def environ(self, key: str) -> str:
-            value: str = self.request32("environ", key)
+            value = self.request32("environ", key)
+            assert isinstance(value, str)
             return value
 
     shell = Shell64()
@@ -303,23 +303,28 @@ def test_activex() -> None:
             )
 
         def this(self) -> bool:
-            reply: bool = self.request32("this")
+            reply = self.request32("this")
+            assert isinstance(reply, bool)
             return reply
 
         def reload(self) -> bool:
-            reply: bool = self.request32("reload")
+            reply = self.request32("reload")
+            assert isinstance(reply, bool)
             return reply
 
         def load_library(self) -> bool:
-            reply: bool = self.request32("load_library")
+            reply = self.request32("load_library")
+            assert isinstance(reply, bool)
             return reply
 
         def error1(self) -> str:
-            reply: str = self.request32("error1")
+            reply = self.request32("error1")
+            assert isinstance(reply, str)
             return reply
 
         def error2(self) -> str:
-            reply: str = self.request32("error2")
+            reply = self.request32("error2")
+            assert isinstance(reply, str)
             return reply
 
     ax = ActiveX()

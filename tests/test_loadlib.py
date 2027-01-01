@@ -1,5 +1,3 @@
-# pyright reports a reportUnknownMemberType warning for pytest.approx
-# pyright: reportUnknownMemberType=false
 from __future__ import annotations
 
 import math
@@ -46,13 +44,13 @@ suffix = "aarch64" if IS_LINUX_AARCH64 else "arm64" if IS_MAC_ARM64 else "64" if
 
 def test_invalid_libtype() -> None:
     with pytest.raises(ValueError, match=r"Invalid libtype"):
-        _ = LoadLibrary("does-not-matter", libtype="xxxxxxxx")  # type: ignore[arg-type] # pyright: ignore[reportArgumentType]
+        _ = LoadLibrary("does-not-matter", libtype="xxxxxxxx")  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
 
 
 @pytest.mark.parametrize("path", [None, ""])
 def test_invalid_path(path: str | None) -> None:
     with pytest.raises(ValueError, match=r"Must specify a non-empty path"):
-        _ = LoadLibrary(path)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType]
+        _ = LoadLibrary(path)  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
 
 
 @pytest.mark.skipif(IS_MAC or IS_LINUX_AARCH64, reason="the 32-bit libraries do not exist")
@@ -68,12 +66,12 @@ def test_wrong_bitness(filename: str) -> None:
 @skipif_no_pythonnet
 @skipif_not_windows
 def test_wrong_bitness_dotnet() -> None:
-    import System  # type: ignore[import-not-found] # pyright: ignore[reportMissingImports]  # noqa: PLC0415
+    import System  # pyrefly: ignore[missing-import]  # ty: ignore[import-not-found]  # noqa: PLC0415
 
     suffix = "32" if IS_PYTHON_64BIT else "64"
     path = EXAMPLES_DIR / f"dotnet_lib{suffix}.dll"
     assert path.is_file()
-    with pytest.raises(System.BadImageFormatException):  # pyright: ignore[reportUnknownArgumentType]
+    with pytest.raises(System.BadImageFormatException):  # pyrefly: ignore[unknown-from-error]
         _ = LoadLibrary(path, libtype="net")
 
 
@@ -467,12 +465,10 @@ def test_java() -> None:  # noqa: PLR0915
 
 
 def test_java_gateway_parameters() -> None:
-    from py4j.java_gateway import (  # type: ignore[import-untyped] # pyright: ignore[reportMissingTypeStubs]  # noqa: PLC0415
-        GatewayParameters,  # pyright: ignore[reportUnknownVariableType]
-    )
+    from py4j.java_gateway import GatewayParameters  # noqa: PLC0415
 
     port = get_available_port()
-    gp = GatewayParameters(port=port)  # pyright: ignore[reportUnknownVariableType]
+    gp = GatewayParameters(port=port)
 
     with LoadLibrary(f"{EXAMPLES_DIR}/java_lib.jar", gateway_parameters=gp) as jar:
         assert 0.0 <= jar.lib.nz.msl.examples.MathUtils.random() < 1.0
@@ -588,9 +584,9 @@ def test_dotnet_nested_namespace() -> None:  # noqa: PLR0915
     # pythonnet 3.0+ disabled implicit conversion from C# enums to Python int and back.
     # One must now either use enum members (e.g. MyEnum.Option), or use enum constructor
     # (e.g. MyEnum(42) or MyEnum(42, True) when MyEnum does not have a member with value 42).
-    import clr  # type: ignore[import-untyped] # pyright: ignore[reportMissingTypeStubs]  # noqa: PLC0415
+    import clr  # noqa: PLC0415
 
-    if int(clr.__version__.split(".")[0]) < 3:  # pyright: ignore[reportUnknownArgumentType]
+    if int(clr.__version__.split(".")[0]) < 3:  # pyrefly: ignore[missing-attribute]  # ty: ignore[missing-attribute]
         # an enum in a namespace
         assert lib.A.B.C.ErrorCode.Unknown == 0
         assert lib.A.B.C.ErrorCode.ConnectionLost == 100
@@ -684,7 +680,7 @@ def test_bad_del() -> None:
     #   AttributeError: 'BadDel' object has no attribute '_gateway'
 
     class BadDel(LoadLibrary):
-        def __init__(self) -> None:  # pyright: ignore[reportMissingSuperCall]
+        def __init__(self) -> None:  # pyrefly: ignore[missing-super-call]
             pass
 
     b = BadDel()

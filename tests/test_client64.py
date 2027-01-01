@@ -11,7 +11,7 @@ from conftest import skipif_no_server32, skipif_not_windows
 from msl.examples.loadlib import EXAMPLES_DIR, Cpp64
 from msl.loadlib import Client64
 from msl.loadlib._constants import server_filename
-from msl.loadlib.client64 import _build_paths  # pyright: ignore[reportPrivateUsage]
+from msl.loadlib.client64 import _build_paths
 
 
 @skipif_no_server32
@@ -23,7 +23,7 @@ def test_unclosed_warnings_1(recwarn: pytest.WarningsRecorder) -> None:
     #   sys:1: ResourceWarning: unclosed file <_io.BufferedReader name=4>
     # nor for unclosed sockets
     #   ResourceWarning: unclosed <socket.socket ...>
-    Cpp64()  # pyright: ignore[reportUnusedCallResult]
+    Cpp64()  # pyrefly: ignore[unused-call-result]
     _ = gc.collect()
     assert len(recwarn) == 0
 
@@ -46,7 +46,7 @@ def test_bad_del() -> None:
     #   AttributeError: 'BadDel' object has no attribute '_client'
 
     class BadDel(Client64):
-        def __init__(self) -> None:  # pyright: ignore[reportMissingSuperCall]
+        def __init__(self) -> None:  # pyrefly: ignore[missing-super-call]
             pass
 
     b = BadDel()

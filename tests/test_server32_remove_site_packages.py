@@ -8,7 +8,7 @@ if Server32.is_interpreter():
 
     skipif_no_server32 = Mock()
 else:
-    from conftest import skipif_no_server32  # type: ignore[assignment]
+    from conftest import skipif_no_server32
 
 
 class Site32(Server32):
@@ -29,16 +29,18 @@ class Site64(Client64):
         super().__init__(__file__)
 
     def remove(self) -> str:
-        reply: str = self.request32("remove")
+        reply = self.request32("remove")
+        assert isinstance(reply, str)
         return reply
 
     def contains(self, path: str) -> bool:
-        reply: bool = self.request32("contains", path)
+        reply = self.request32("contains", path)
+        assert isinstance(reply, bool)
         return reply
 
 
 @skipif_no_server32
-def test_remove() -> None:  # type: ignore[misc]
+def test_remove() -> None:
     with Site64() as s:
         path = s.remove()
         assert path

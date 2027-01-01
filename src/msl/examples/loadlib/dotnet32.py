@@ -6,7 +6,6 @@ is created in a 64-bit Python interpreter and the [DotNet64][] class sends reque
 to the [DotNet32][] class which calls the 32-bit library to execute the request and
 then returns the response from the library.
 """
-# pyright: reportUnannotatedClassAttribute=false
 
 from __future__ import annotations
 
