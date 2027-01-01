@@ -37,7 +37,7 @@ jobs:
           git config --local user.name "github-actions[bot]"
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
       - name: Validate docs
-        run: uv run -- mkdocs build --strict
+        run: uv run -- zensical build --strict
       - name: Deploy dev docs
         if: github.ref == 'refs/heads/main'
         run: |
