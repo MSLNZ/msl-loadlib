@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -13,6 +15,8 @@
         <link rel="canonical" href="https://github.com/MSLNZ/msl-loadlib/dev/api/activex/">
       
       
+      
+      
         <link rel="prev" href="../server32/">
       
       
@@ -23,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -31,10 +35,16 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -48,14 +58,12 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
     
-      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
-    
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -76,14 +84,11 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#activex" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -103,12 +108,13 @@
     <a href="../.." title="MSL-LoadLib" class="md-header__button md-logo" aria-label="MSL-LoadLib" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -172,57 +178,29 @@
       
         <label class="md-header__button md-icon" for="__search">
           
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-        <div class="md-search__suggest" data-md-component="search-suggest"></div>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
       
     
-    
-      <div class="md-header__source">
+    <div class="md-header__source">
+      
         <a href="https://github.com/MSLNZ/msl-loadlib/" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     GitHub
   </div>
 </a>
-      </div>
-    
+      
+    </div>
   </nav>
   
     
@@ -237,13 +215,25 @@
   
   
     
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../.." class="md-tabs__link">
           
-  
-  
-    
   
   Home
 
@@ -259,13 +249,23 @@
   
   
     
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../usage/overview/" class="md-tabs__link">
           
-  
-  
-    
   
   User Guide
 
@@ -281,13 +281,43 @@
   
   
     
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../examples/" class="md-tabs__link">
           
-  
-  
-    
   
   Examples
 
@@ -305,13 +335,31 @@
   
   
     
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item md-tabs__item--active">
         <a href="../client64/" class="md-tabs__link">
           
-  
-  
-    
   
   API
 
@@ -327,13 +375,21 @@
   
   
     
+      
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../faq/streams/" class="md-tabs__link">
           
-  
-  
-    
   
   FAQ
 
@@ -374,7 +430,7 @@
     <a href="../.." title="MSL-LoadLib" class="md-nav__button md-logo" aria-label="MSL-LoadLib" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
     MSL-LoadLib
@@ -384,7 +440,7 @@
       <a href="https://github.com/MSLNZ/msl-loadlib/" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     GitHub
@@ -435,8 +491,7 @@
   <span class="md-ellipsis">
     
   
-    Home
-  
+  Home
 
     
   </span>
@@ -452,21 +507,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Home
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_1">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Home
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -479,8 +534,7 @@
   <span class="md-ellipsis">
     
   
-    Install
-  
+  Install
 
     
   </span>
@@ -491,10 +545,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -507,8 +561,7 @@
   <span class="md-ellipsis">
     
   
-    Release Notes
-  
+  Release Notes
 
     
   </span>
@@ -519,10 +572,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -535,8 +588,7 @@
   <span class="md-ellipsis">
     
   
-    License
-  
+  License
 
     
   </span>
@@ -547,10 +599,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -594,8 +647,7 @@
   <span class="md-ellipsis">
     
   
-    User Guide
-  
+  User Guide
 
     
   </span>
@@ -605,19 +657,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    User Guide
-  
+  User Guide
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -630,8 +682,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
-  
+  Overview
 
     
   </span>
@@ -642,10 +693,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -695,8 +746,7 @@
   <span class="md-ellipsis">
     
   
-    Direct
-  
+  Direct
 
     
   </span>
@@ -712,21 +762,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Direct
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_2">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Direct
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -739,8 +789,7 @@
   <span class="md-ellipsis">
     
   
-    C++
-  
+  C++
 
     
   </span>
@@ -751,10 +800,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -767,8 +816,7 @@
   <span class="md-ellipsis">
     
   
-    FORTRAN
-  
+  FORTRAN
 
     
   </span>
@@ -779,10 +827,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -795,8 +843,7 @@
   <span class="md-ellipsis">
     
   
-    .NET
-  
+  .NET
 
     
   </span>
@@ -807,10 +854,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -823,8 +870,7 @@
   <span class="md-ellipsis">
     
   
-    Java
-  
+  Java
 
     
   </span>
@@ -835,10 +881,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -851,8 +897,7 @@
   <span class="md-ellipsis">
     
   
-    COM
-  
+  COM
 
     
   </span>
@@ -863,10 +908,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -879,8 +924,7 @@
   <span class="md-ellipsis">
     
   
-    ActiveX
-  
+  ActiveX
 
     
   </span>
@@ -891,10 +935,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -907,8 +951,7 @@
   <span class="md-ellipsis">
     
   
-    Windows __stdcall
-  
+  Windows __stdcall
 
     
   </span>
@@ -919,10 +962,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -935,8 +978,7 @@
   <span class="md-ellipsis">
     
   
-    LabVIEW
-  
+  LabVIEW
 
     
   </span>
@@ -947,18 +989,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1004,8 +1047,7 @@
   <span class="md-ellipsis">
     
   
-    Client-Server
-  
+  Client-Server
 
     
   </span>
@@ -1021,21 +1063,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Client-Server
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_3">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Client-Server
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -1048,8 +1090,7 @@
   <span class="md-ellipsis">
     
   
-    Echo
-  
+  Echo
 
     
   </span>
@@ -1060,10 +1101,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1076,8 +1117,7 @@
   <span class="md-ellipsis">
     
   
-    C++
-  
+  C++
 
     
   </span>
@@ -1088,10 +1128,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1104,8 +1144,7 @@
   <span class="md-ellipsis">
     
   
-    FORTRAN
-  
+  FORTRAN
 
     
   </span>
@@ -1116,10 +1155,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1132,8 +1171,7 @@
   <span class="md-ellipsis">
     
   
-    .NET
-  
+  .NET
 
     
   </span>
@@ -1144,10 +1182,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1160,8 +1198,7 @@
   <span class="md-ellipsis">
     
   
-    Windows __stdcall
-  
+  Windows __stdcall
 
     
   </span>
@@ -1172,10 +1209,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1188,8 +1225,7 @@
   <span class="md-ellipsis">
     
   
-    LabVIEW
-  
+  LabVIEW
 
     
   </span>
@@ -1200,18 +1236,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1224,8 +1261,7 @@
   <span class="md-ellipsis">
     
   
-    Custom Server
-  
+  Custom Server
 
     
   </span>
@@ -1236,10 +1272,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1304,8 +1341,7 @@
   <span class="md-ellipsis">
     
   
-    Examples
-  
+  Examples
 
     
   </span>
@@ -1321,21 +1357,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Examples
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Examples
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -1348,8 +1384,7 @@
   <span class="md-ellipsis">
     
   
-    Cpp32
-  
+  Cpp32
 
     
   </span>
@@ -1360,10 +1395,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1376,8 +1411,7 @@
   <span class="md-ellipsis">
     
   
-    Cpp64
-  
+  Cpp64
 
     
   </span>
@@ -1388,10 +1422,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1404,8 +1438,7 @@
   <span class="md-ellipsis">
     
   
-    DotNet32
-  
+  DotNet32
 
     
   </span>
@@ -1416,10 +1449,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1432,8 +1465,7 @@
   <span class="md-ellipsis">
     
   
-    DotNet64
-  
+  DotNet64
 
     
   </span>
@@ -1444,10 +1476,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1460,8 +1492,7 @@
   <span class="md-ellipsis">
     
   
-    Echo32
-  
+  Echo32
 
     
   </span>
@@ -1472,10 +1503,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1488,8 +1519,7 @@
   <span class="md-ellipsis">
     
   
-    Echo64
-  
+  Echo64
 
     
   </span>
@@ -1500,10 +1530,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1516,8 +1546,7 @@
   <span class="md-ellipsis">
     
   
-    Fortran32
-  
+  Fortran32
 
     
   </span>
@@ -1528,10 +1557,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1544,8 +1573,7 @@
   <span class="md-ellipsis">
     
   
-    Fortran64
-  
+  Fortran64
 
     
   </span>
@@ -1556,10 +1584,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1572,8 +1600,7 @@
   <span class="md-ellipsis">
     
   
-    Kernel32 (Windows __stdcall)
-  
+  Kernel32 (Windows __stdcall)
 
     
   </span>
@@ -1584,10 +1611,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1600,8 +1627,7 @@
   <span class="md-ellipsis">
     
   
-    Kernel64 (Windows __stdcall)
-  
+  Kernel64 (Windows __stdcall)
 
     
   </span>
@@ -1612,10 +1638,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1628,8 +1654,7 @@
   <span class="md-ellipsis">
     
   
-    Labview32
-  
+  Labview32
 
     
   </span>
@@ -1640,10 +1665,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1656,8 +1681,7 @@
   <span class="md-ellipsis">
     
   
-    Labview64
-  
+  Labview64
 
     
   </span>
@@ -1668,10 +1692,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1728,8 +1753,7 @@
   <span class="md-ellipsis">
     
   
-    API
-  
+  API
 
     
   </span>
@@ -1739,19 +1763,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    API
-  
+  API
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1764,8 +1788,7 @@
   <span class="md-ellipsis">
     
   
-    Client64
-  
+  Client64
 
     
   </span>
@@ -1776,10 +1799,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1792,8 +1815,7 @@
   <span class="md-ellipsis">
     
   
-    LoadLibrary
-  
+  LoadLibrary
 
     
   </span>
@@ -1804,10 +1826,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1820,8 +1842,7 @@
   <span class="md-ellipsis">
     
   
-    Server32
-  
+  Server32
 
     
   </span>
@@ -1832,10 +1853,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -1844,7 +1865,7 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
         
@@ -1857,8 +1878,7 @@
   <span class="md-ellipsis">
     
   
-    activex
-  
+  activex
 
     
   </span>
@@ -1868,15 +1888,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    activex
-  
+  activex
 
     
   </span>
@@ -1887,7 +1906,8 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -1896,28 +1916,28 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Application
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" Application">
+    <nav class="md-nav" aria-label="Application">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.hwnd" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;hwnd
-      
+      </span>
     </span>
   </a>
   
@@ -1926,9 +1946,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.menu" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;menu
-      
+      </span>
     </span>
   </a>
   
@@ -1937,9 +1957,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.thread_id" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;thread_id
-      
+      </span>
     </span>
   </a>
   
@@ -1948,9 +1968,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.add_message_handler" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;add_message_handler
-      
+      </span>
     </span>
   </a>
   
@@ -1959,9 +1979,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.close" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;close
-      
+      </span>
     </span>
   </a>
   
@@ -1970,9 +1990,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.handle_events" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;handle_events
-      
+      </span>
     </span>
   </a>
   
@@ -1981,9 +2001,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.load" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;load
-      
+      </span>
     </span>
   </a>
   
@@ -1992,9 +2012,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.message_box" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;message_box
-      
+      </span>
     </span>
   </a>
   
@@ -2003,9 +2023,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.run" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;run
-      
+      </span>
     </span>
   </a>
   
@@ -2014,9 +2034,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.set_window_position" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;set_window_position
-      
+      </span>
     </span>
   </a>
   
@@ -2025,9 +2045,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.set_window_size" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;set_window_size
-      
+      </span>
     </span>
   </a>
   
@@ -2036,9 +2056,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.set_window_title" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;set_window_title
-      
+      </span>
     </span>
   </a>
   
@@ -2047,9 +2067,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.show" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;show
-      
+      </span>
     </span>
   </a>
   
@@ -2058,9 +2078,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.unhandle_events" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;unhandle_events
-      
+      </span>
     </span>
   </a>
   
@@ -2069,9 +2089,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.wait_for_events" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;wait_for_events
-      
+      </span>
     </span>
   </a>
   
@@ -2085,9 +2105,9 @@
         <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Colour" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Colour
-      
+      </span>
     </span>
   </a>
   
@@ -2096,9 +2116,9 @@
         <li class="md-nav__item">
   <a href="#msl.loadlib.activex.ExtendedWindowStyle" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;ExtendedWindowStyle
-      
+      </span>
     </span>
   </a>
   
@@ -2107,21 +2127,21 @@
         <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Icon" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Icon
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" Icon">
+    <nav class="md-nav" aria-label="Icon">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Icon.hicon" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;hicon
-      
+      </span>
     </span>
   </a>
   
@@ -2130,9 +2150,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Icon.destroy" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;destroy
-      
+      </span>
     </span>
   </a>
   
@@ -2146,21 +2166,21 @@
         <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Menu" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Menu
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" Menu">
+    <nav class="md-nav" aria-label="Menu">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Menu.hmenu" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;hmenu
-      
+      </span>
     </span>
   </a>
   
@@ -2169,9 +2189,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Menu.append" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;append
-      
+      </span>
     </span>
   </a>
   
@@ -2180,9 +2200,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Menu.append_group" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;append_group
-      
+      </span>
     </span>
   </a>
   
@@ -2191,9 +2211,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Menu.append_separator" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;append_separator
-      
+      </span>
     </span>
   </a>
   
@@ -2202,9 +2222,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Menu.create" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;create
-      
+      </span>
     </span>
   </a>
   
@@ -2218,9 +2238,9 @@
         <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuFlag" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;MenuFlag
-      
+      </span>
     </span>
   </a>
   
@@ -2229,21 +2249,21 @@
         <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuGroup" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;MenuGroup
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" MenuGroup">
+    <nav class="md-nav" aria-label="MenuGroup">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuGroup.checked" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;checked
-      
+      </span>
     </span>
   </a>
   
@@ -2252,9 +2272,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuGroup.hmenu" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;hmenu
-      
+      </span>
     </span>
   </a>
   
@@ -2263,9 +2283,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuGroup.name" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;name
-      
+      </span>
     </span>
   </a>
   
@@ -2274,9 +2294,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuGroup.append" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;append
-      
+      </span>
     </span>
   </a>
   
@@ -2285,9 +2305,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuGroup.append_separator" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;append_separator
-      
+      </span>
     </span>
   </a>
   
@@ -2301,21 +2321,21 @@
         <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuItem" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;MenuItem
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" MenuItem">
+    <nav class="md-nav" aria-label="MenuItem">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuItem.callback" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;callback
-      
+      </span>
     </span>
   </a>
   
@@ -2324,9 +2344,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuItem.checked" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;checked
-      
+      </span>
     </span>
   </a>
   
@@ -2335,9 +2355,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuItem.data" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;data
-      
+      </span>
     </span>
   </a>
   
@@ -2346,9 +2366,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuItem.flags" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;flags
-      
+      </span>
     </span>
   </a>
   
@@ -2357,9 +2377,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuItem.hmenu" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;hmenu
-      
+      </span>
     </span>
   </a>
   
@@ -2368,9 +2388,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuItem.id" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;id
-      
+      </span>
     </span>
   </a>
   
@@ -2379,9 +2399,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuItem.text" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;text
-      
+      </span>
     </span>
   </a>
   
@@ -2395,9 +2415,9 @@
         <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MessageBoxOption" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;MessageBoxOption
-      
+      </span>
     </span>
   </a>
   
@@ -2406,9 +2426,9 @@
         <li class="md-nav__item">
   <a href="#msl.loadlib.activex.ShowWindow" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;ShowWindow
-      
+      </span>
     </span>
   </a>
   
@@ -2417,9 +2437,9 @@
         <li class="md-nav__item">
   <a href="#msl.loadlib.activex.WindowClassStyle" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;WindowClassStyle
-      
+      </span>
     </span>
   </a>
   
@@ -2428,9 +2448,9 @@
         <li class="md-nav__item">
   <a href="#msl.loadlib.activex.WindowPosition" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;WindowPosition
-      
+      </span>
     </span>
   </a>
   
@@ -2439,9 +2459,9 @@
         <li class="md-nav__item">
   <a href="#msl.loadlib.activex.WindowStyle" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;WindowStyle
-      
+      </span>
     </span>
   </a>
   
@@ -2454,10 +2474,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2470,8 +2490,7 @@
   <span class="md-ellipsis">
     
   
-    exceptions
-  
+  exceptions
 
     
   </span>
@@ -2482,10 +2501,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2498,8 +2517,7 @@
   <span class="md-ellipsis">
     
   
-    freeze_server32
-  
+  freeze_server32
 
     
   </span>
@@ -2510,10 +2528,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2526,8 +2544,7 @@
   <span class="md-ellipsis">
     
   
-    typing
-  
+  typing
 
     
   </span>
@@ -2538,10 +2555,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2554,8 +2571,7 @@
   <span class="md-ellipsis">
     
   
-    utils
-  
+  utils
 
     
   </span>
@@ -2566,10 +2582,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -2611,8 +2628,7 @@
   <span class="md-ellipsis">
     
   
-    FAQ
-  
+  FAQ
 
     
   </span>
@@ -2622,19 +2638,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    FAQ
-  
+  FAQ
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2647,8 +2663,7 @@
   <span class="md-ellipsis">
     
   
-    Access stdout and stderr from the server
-  
+  Access stdout and stderr from the server
 
     
   </span>
@@ -2659,10 +2674,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2675,8 +2690,7 @@
   <span class="md-ellipsis">
     
   
-    Freezing the msl-loadlib package
-  
+  Freezing the msl-loadlib package
 
     
   </span>
@@ -2687,10 +2701,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2703,8 +2717,7 @@
   <span class="md-ellipsis">
     
   
-    Mocking the connection to the server
-  
+  Mocking the connection to the server
 
     
   </span>
@@ -2715,10 +2728,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -2734,10 +2748,24 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -2746,28 +2774,28 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Application
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" Application">
+    <nav class="md-nav" aria-label="Application">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.hwnd" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;hwnd
-      
+      </span>
     </span>
   </a>
   
@@ -2776,9 +2804,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.menu" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;menu
-      
+      </span>
     </span>
   </a>
   
@@ -2787,9 +2815,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.thread_id" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;thread_id
-      
+      </span>
     </span>
   </a>
   
@@ -2798,9 +2826,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.add_message_handler" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;add_message_handler
-      
+      </span>
     </span>
   </a>
   
@@ -2809,9 +2837,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.close" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;close
-      
+      </span>
     </span>
   </a>
   
@@ -2820,9 +2848,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.handle_events" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;handle_events
-      
+      </span>
     </span>
   </a>
   
@@ -2831,9 +2859,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.load" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;load
-      
+      </span>
     </span>
   </a>
   
@@ -2842,9 +2870,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.message_box" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;message_box
-      
+      </span>
     </span>
   </a>
   
@@ -2853,9 +2881,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.run" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;run
-      
+      </span>
     </span>
   </a>
   
@@ -2864,9 +2892,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.set_window_position" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;set_window_position
-      
+      </span>
     </span>
   </a>
   
@@ -2875,9 +2903,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.set_window_size" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;set_window_size
-      
+      </span>
     </span>
   </a>
   
@@ -2886,9 +2914,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.set_window_title" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;set_window_title
-      
+      </span>
     </span>
   </a>
   
@@ -2897,9 +2925,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.show" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;show
-      
+      </span>
     </span>
   </a>
   
@@ -2908,9 +2936,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.unhandle_events" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;unhandle_events
-      
+      </span>
     </span>
   </a>
   
@@ -2919,9 +2947,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Application.wait_for_events" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;wait_for_events
-      
+      </span>
     </span>
   </a>
   
@@ -2935,9 +2963,9 @@
         <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Colour" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Colour
-      
+      </span>
     </span>
   </a>
   
@@ -2946,9 +2974,9 @@
         <li class="md-nav__item">
   <a href="#msl.loadlib.activex.ExtendedWindowStyle" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;ExtendedWindowStyle
-      
+      </span>
     </span>
   </a>
   
@@ -2957,21 +2985,21 @@
         <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Icon" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Icon
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" Icon">
+    <nav class="md-nav" aria-label="Icon">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Icon.hicon" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;hicon
-      
+      </span>
     </span>
   </a>
   
@@ -2980,9 +3008,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Icon.destroy" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;destroy
-      
+      </span>
     </span>
   </a>
   
@@ -2996,21 +3024,21 @@
         <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Menu" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Menu
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" Menu">
+    <nav class="md-nav" aria-label="Menu">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Menu.hmenu" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;hmenu
-      
+      </span>
     </span>
   </a>
   
@@ -3019,9 +3047,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Menu.append" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;append
-      
+      </span>
     </span>
   </a>
   
@@ -3030,9 +3058,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Menu.append_group" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;append_group
-      
+      </span>
     </span>
   </a>
   
@@ -3041,9 +3069,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Menu.append_separator" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;append_separator
-      
+      </span>
     </span>
   </a>
   
@@ -3052,9 +3080,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.Menu.create" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;create
-      
+      </span>
     </span>
   </a>
   
@@ -3068,9 +3096,9 @@
         <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuFlag" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;MenuFlag
-      
+      </span>
     </span>
   </a>
   
@@ -3079,21 +3107,21 @@
         <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuGroup" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;MenuGroup
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" MenuGroup">
+    <nav class="md-nav" aria-label="MenuGroup">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuGroup.checked" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;checked
-      
+      </span>
     </span>
   </a>
   
@@ -3102,9 +3130,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuGroup.hmenu" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;hmenu
-      
+      </span>
     </span>
   </a>
   
@@ -3113,9 +3141,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuGroup.name" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;name
-      
+      </span>
     </span>
   </a>
   
@@ -3124,9 +3152,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuGroup.append" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;append
-      
+      </span>
     </span>
   </a>
   
@@ -3135,9 +3163,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuGroup.append_separator" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;append_separator
-      
+      </span>
     </span>
   </a>
   
@@ -3151,21 +3179,21 @@
         <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuItem" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;MenuItem
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" MenuItem">
+    <nav class="md-nav" aria-label="MenuItem">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuItem.callback" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;callback
-      
+      </span>
     </span>
   </a>
   
@@ -3174,9 +3202,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuItem.checked" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;checked
-      
+      </span>
     </span>
   </a>
   
@@ -3185,9 +3213,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuItem.data" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;data
-      
+      </span>
     </span>
   </a>
   
@@ -3196,9 +3224,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuItem.flags" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;flags
-      
+      </span>
     </span>
   </a>
   
@@ -3207,9 +3235,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuItem.hmenu" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;hmenu
-      
+      </span>
     </span>
   </a>
   
@@ -3218,9 +3246,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuItem.id" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;id
-      
+      </span>
     </span>
   </a>
   
@@ -3229,9 +3257,9 @@
           <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MenuItem.text" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;text
-      
+      </span>
     </span>
   </a>
   
@@ -3245,9 +3273,9 @@
         <li class="md-nav__item">
   <a href="#msl.loadlib.activex.MessageBoxOption" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;MessageBoxOption
-      
+      </span>
     </span>
   </a>
   
@@ -3256,9 +3284,9 @@
         <li class="md-nav__item">
   <a href="#msl.loadlib.activex.ShowWindow" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;ShowWindow
-      
+      </span>
     </span>
   </a>
   
@@ -3267,9 +3295,9 @@
         <li class="md-nav__item">
   <a href="#msl.loadlib.activex.WindowClassStyle" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;WindowClassStyle
-      
+      </span>
     </span>
   </a>
   
@@ -3278,9 +3306,9 @@
         <li class="md-nav__item">
   <a href="#msl.loadlib.activex.WindowPosition" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;WindowPosition
-      
+      </span>
     </span>
   </a>
   
@@ -3289,9 +3317,9 @@
         <li class="md-nav__item">
   <a href="#msl.loadlib.activex.WindowStyle" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;WindowStyle
-      
+      </span>
     </span>
   </a>
   
@@ -3309,9 +3337,9 @@
             <div class="md-content" data-md-component="content">
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
-
 
   
   
@@ -3330,22 +3358,22 @@
         <p>Load <a href="https://learn.microsoft.com/en-us/windows/win32/com/activex-controls" target="_blank">ActiveX controls</a> in an application window.</p>
 <p>The following classes are available to interact with ActiveX controls</p>
 <ul>
-<li><a class="autorefs autorefs-internal" title="            Application" href="#msl.loadlib.activex.Application">Application</a></li>
-<li><a class="autorefs autorefs-internal" title="            Icon" href="#msl.loadlib.activex.Icon">Icon</a></li>
-<li><a class="autorefs autorefs-internal" title="            Menu" href="#msl.loadlib.activex.Menu">Menu</a></li>
-<li><a class="autorefs autorefs-internal" title="            MenuGroup" href="#msl.loadlib.activex.MenuGroup">MenuGroup</a></li>
-<li><a class="autorefs autorefs-internal" title="            MenuItem" href="#msl.loadlib.activex.MenuItem">MenuItem</a></li>
+<li><a class="autorefs autorefs-internal" title="            Application" href="./#msl.loadlib.activex.Application">Application</a></li>
+<li><a class="autorefs autorefs-internal" title="            Icon" href="./#msl.loadlib.activex.Icon">Icon</a></li>
+<li><a class="autorefs autorefs-internal" title="            Menu" href="./#msl.loadlib.activex.Menu">Menu</a></li>
+<li><a class="autorefs autorefs-internal" title="            MenuGroup" href="./#msl.loadlib.activex.MenuGroup">MenuGroup</a></li>
+<li><a class="autorefs autorefs-internal" title="            MenuItem" href="./#msl.loadlib.activex.MenuItem">MenuItem</a></li>
 </ul>
 <p>and the following enumerations</p>
 <ul>
-<li><a class="autorefs autorefs-internal" title="            Colour" href="#msl.loadlib.activex.Colour">Colour</a></li>
-<li><a class="autorefs autorefs-internal" title="            ExtendedWindowStyle" href="#msl.loadlib.activex.ExtendedWindowStyle">ExtendedWindowStyle</a></li>
-<li><a class="autorefs autorefs-internal" title="            MenuFlag" href="#msl.loadlib.activex.MenuFlag">MenuFlag</a></li>
-<li><a class="autorefs autorefs-internal" title="            MessageBoxOption" href="#msl.loadlib.activex.MessageBoxOption">MessageBoxOption</a></li>
-<li><a class="autorefs autorefs-internal" title="            ShowWindow" href="#msl.loadlib.activex.ShowWindow">ShowWindow</a></li>
-<li><a class="autorefs autorefs-internal" title="            WindowClassStyle" href="#msl.loadlib.activex.WindowClassStyle">WindowClassStyle</a></li>
-<li><a class="autorefs autorefs-internal" title="            WindowPosition" href="#msl.loadlib.activex.WindowPosition">WindowPosition</a></li>
-<li><a class="autorefs autorefs-internal" title="            WindowStyle" href="#msl.loadlib.activex.WindowStyle">WindowStyle</a></li>
+<li><a class="autorefs autorefs-internal" title="            Colour" href="./#msl.loadlib.activex.Colour">Colour</a></li>
+<li><a class="autorefs autorefs-internal" title="            ExtendedWindowStyle" href="./#msl.loadlib.activex.ExtendedWindowStyle">ExtendedWindowStyle</a></li>
+<li><a class="autorefs autorefs-internal" title="            MenuFlag" href="./#msl.loadlib.activex.MenuFlag">MenuFlag</a></li>
+<li><a class="autorefs autorefs-internal" title="            MessageBoxOption" href="./#msl.loadlib.activex.MessageBoxOption">MessageBoxOption</a></li>
+<li><a class="autorefs autorefs-internal" title="            ShowWindow" href="./#msl.loadlib.activex.ShowWindow">ShowWindow</a></li>
+<li><a class="autorefs autorefs-internal" title="            WindowClassStyle" href="./#msl.loadlib.activex.WindowClassStyle">WindowClassStyle</a></li>
+<li><a class="autorefs autorefs-internal" title="            WindowPosition" href="./#msl.loadlib.activex.WindowPosition">WindowPosition</a></li>
+<li><a class="autorefs autorefs-internal" title="            WindowStyle" href="./#msl.loadlib.activex.WindowStyle">WindowStyle</a></li>
 </ul>
 
 
@@ -3410,7 +3438,7 @@
                 <code>background</code>
             </td>
             <td>
-                  <code><a class="autorefs autorefs-internal" title="            Colour (msl.loadlib.activex.Colour)" href="#msl.loadlib.activex.Colour">Colour</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            Colour (msl.loadlib.activex.Colour)" href="./#msl.loadlib.activex.Colour">Colour</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3426,12 +3454,12 @@
                 <code>class_style</code>
             </td>
             <td>
-                  <code><a class="autorefs autorefs-internal" title="            WindowClassStyle (msl.loadlib.activex.WindowClassStyle)" href="#msl.loadlib.activex.WindowClassStyle">WindowClassStyle</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            WindowClassStyle (msl.loadlib.activex.WindowClassStyle)" href="./#msl.loadlib.activex.WindowClassStyle">WindowClassStyle</a></code>
             </td>
             <td>
               <div class="doc-md-description">
                 <p>The class style(s). Can be any combination (bitwise OR)
-of <a class="autorefs autorefs-internal" title="            WindowClassStyle" href="#msl.loadlib.activex.WindowClassStyle">WindowClassStyle</a> values.</p>
+of <a class="autorefs autorefs-internal" title="            WindowClassStyle" href="./#msl.loadlib.activex.WindowClassStyle">WindowClassStyle</a> values.</p>
               </div>
             </td>
             <td>
@@ -3443,7 +3471,7 @@ of <a class="autorefs autorefs-internal" title="            WindowClassStyle" hr
                 <code>icon</code>
             </td>
             <td>
-                  <code><a class="autorefs autorefs-internal" title="            Icon (msl.loadlib.activex.Icon)" href="#msl.loadlib.activex.Icon">Icon</a> | None</code>
+                  <code><a class="autorefs autorefs-internal" title="            Icon (msl.loadlib.activex.Icon)" href="./#msl.loadlib.activex.Icon">Icon</a> | None</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3475,12 +3503,12 @@ of <a class="autorefs autorefs-internal" title="            WindowClassStyle" hr
                 <code>window_style</code>
             </td>
             <td>
-                  <code><a class="autorefs autorefs-internal" title="            WindowStyle (msl.loadlib.activex.WindowStyle)" href="#msl.loadlib.activex.WindowStyle">WindowStyle</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            WindowStyle (msl.loadlib.activex.WindowStyle)" href="./#msl.loadlib.activex.WindowStyle">WindowStyle</a></code>
             </td>
             <td>
               <div class="doc-md-description">
                 <p>The window style(s). Can be any combination (bitwise OR)
-of <a class="autorefs autorefs-internal" title="            WindowStyle" href="#msl.loadlib.activex.WindowStyle">WindowStyle</a> values.</p>
+of <a class="autorefs autorefs-internal" title="            WindowStyle" href="./#msl.loadlib.activex.WindowStyle">WindowStyle</a> values.</p>
               </div>
             </td>
             <td>
@@ -3499,8 +3527,7 @@ of <a class="autorefs autorefs-internal" title="            WindowStyle" href="#
 
                   <details class="mkdocstrings-source">
                     <summary>Source code in <code>src/msl/loadlib/activex.py</code></summary>
-                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 962</span>
-<span class="normal"> 963</span>
+                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 963</span>
 <span class="normal"> 964</span>
 <span class="normal"> 965</span>
 <span class="normal"> 966</span>
@@ -3563,7 +3590,8 @@ of <a class="autorefs autorefs-internal" title="            WindowStyle" href="#
 <span class="normal">1023</span>
 <span class="normal">1024</span>
 <span class="normal">1025</span>
-<span class="normal">1026</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+<span class="normal">1026</span>
+<span class="normal">1027</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">background</span><span class="p">:</span> <span class="n">Colour</span> <span class="o">=</span> <span class="n">Colour</span><span class="o">.</span><span class="n">WHITE</span><span class="p">,</span>
@@ -3683,7 +3711,7 @@ of <a class="autorefs autorefs-internal" title="            WindowStyle" href="#
 
     <div class="doc doc-contents ">
 
-        <p><a class="autorefs autorefs-internal" title="            Menu" href="#msl.loadlib.activex.Menu">Menu</a> &mdash; The menu instance.</p>
+        <p><a class="autorefs autorefs-internal" title="            Menu" href="./#msl.loadlib.activex.Menu">Menu</a> &mdash; The menu instance.</p>
 
     </div>
 
@@ -3884,7 +3912,7 @@ for more details about the input arguments to the <code>handler</code>.</p>
               <div class="doc-md-description">
                 <p>The object that handles the events. The <code>sink</code> must
 define methods with the same names as the ActiveX event names. If not
-specified, the <a class="autorefs autorefs-internal" title="            Application" href="#msl.loadlib.activex.Application">Application</a> instance
+specified, the <a class="autorefs autorefs-internal" title="            Application" href="./#msl.loadlib.activex.Application">Application</a> instance
 is used as the <code>sink</code>.</p>
               </div>
             </td>
@@ -4117,13 +4145,13 @@ will belong to. Default is the main application window.</p>
                 <code>style</code>
             </td>
             <td>
-                  <code><a class="autorefs autorefs-internal" title="            WindowStyle (msl.loadlib.activex.WindowStyle)" href="#msl.loadlib.activex.WindowStyle">WindowStyle</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            WindowStyle (msl.loadlib.activex.WindowStyle)" href="./#msl.loadlib.activex.WindowStyle">WindowStyle</a></code>
             </td>
             <td>
               <div class="doc-md-description">
                 <p>Style of the window that is created to contain the ActiveX
 object. Can be any combination (bitwise OR) of
-<a class="autorefs autorefs-internal" title="            WindowStyle" href="#msl.loadlib.activex.WindowStyle">WindowStyle</a> values.</p>
+<a class="autorefs autorefs-internal" title="            WindowStyle" href="./#msl.loadlib.activex.WindowStyle">WindowStyle</a> values.</p>
               </div>
             </td>
             <td>
@@ -4135,13 +4163,13 @@ object. Can be any combination (bitwise OR) of
                 <code>ex_style</code>
             </td>
             <td>
-                  <code><a class="autorefs autorefs-internal" title="            ExtendedWindowStyle (msl.loadlib.activex.ExtendedWindowStyle)" href="#msl.loadlib.activex.ExtendedWindowStyle">ExtendedWindowStyle</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            ExtendedWindowStyle (msl.loadlib.activex.ExtendedWindowStyle)" href="./#msl.loadlib.activex.ExtendedWindowStyle">ExtendedWindowStyle</a></code>
             </td>
             <td>
               <div class="doc-md-description">
                 <p>Extended style of the window that is created to contain
 the ActiveX object. Can be any combination (bitwise OR) of
-<a class="autorefs autorefs-internal" title="            ExtendedWindowStyle" href="#msl.loadlib.activex.ExtendedWindowStyle">ExtendedWindowStyle</a> values.</p>
+<a class="autorefs autorefs-internal" title="            ExtendedWindowStyle" href="./#msl.loadlib.activex.ExtendedWindowStyle">ExtendedWindowStyle</a> values.</p>
               </div>
             </td>
             <td>
@@ -4241,10 +4269,7 @@ the ActiveX object. Can be any combination (bitwise OR) of
 <span class="normal">1158</span>
 <span class="normal">1159</span>
 <span class="normal">1160</span>
-<span class="normal">1161</span>
-<span class="normal">1162</span>
-<span class="normal">1163</span>
-<span class="normal">1164</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span>  <span class="c1"># noqa: PLR0913</span>
+<span class="normal">1161</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span>  <span class="c1"># noqa: PLR0913</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">activex_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
@@ -4283,11 +4308,8 @@ the ActiveX object. Can be any combination (bitwise OR) of
     <span class="k">try</span><span class="p">:</span>
         <span class="n">window_name</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">comtypes</span><span class="o">.</span><span class="n">GUID</span><span class="o">.</span><span class="n">from_progid</span><span class="p">(</span><span class="n">activex_id</span><span class="p">))</span>
     <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">):</span>
-        <span class="n">window_name</span> <span class="o">=</span> <span class="kc">None</span>
-
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">window_name</span><span class="p">:</span>
         <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Cannot find an ActiveX library with ID </span><span class="si">{</span><span class="n">activex_id</span><span class="si">!r}</span><span class="s2">"</span>
-        <span class="k">raise</span> <span class="ne">OSError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">OSError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
 
     <span class="k">if</span> <span class="n">parent</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">parent</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_hwnd</span>
@@ -4305,7 +4327,7 @@ the ActiveX object. Can be any combination (bitwise OR) of
         <span class="n">instance</span><span class="o">=</span><span class="n">kernel32</span><span class="o">.</span><span class="n">GetModuleHandleW</span><span class="p">(</span><span class="kc">None</span><span class="p">),</span>
     <span class="p">)</span>
 
-    <span class="n">unknown</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">comtypes</span><span class="o">.</span><span class="n">IUnknown</span><span class="p">)()</span>  <span class="c1"># pyright: ignore[reportDeprecated]</span>
+    <span class="n">unknown</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">comtypes</span><span class="o">.</span><span class="n">IUnknown</span><span class="p">)()</span>
     <span class="n">ret</span> <span class="o">=</span> <span class="n">atl</span><span class="o">.</span><span class="n">AtlAxGetControl</span><span class="p">(</span><span class="n">hwnd</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">byref</span><span class="p">(</span><span class="n">unknown</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">ret</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
         <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"AtlAxGetControl </span><span class="si">{</span><span class="n">ctypes</span><span class="o">.</span><span class="n">WinError</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
@@ -4393,12 +4415,12 @@ the ActiveX object. Can be any combination (bitwise OR) of
                 <code>options</code>
             </td>
             <td>
-                  <code><a class="autorefs autorefs-internal" title="            MessageBoxOption (msl.loadlib.activex.MessageBoxOption)" href="#msl.loadlib.activex.MessageBoxOption">MessageBoxOption</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            MessageBoxOption (msl.loadlib.activex.MessageBoxOption)" href="./#msl.loadlib.activex.MessageBoxOption">MessageBoxOption</a></code>
             </td>
             <td>
               <div class="doc-md-description">
                 <p>The contents and behaviour of the dialog box. Can be any combination
-(bitwise OR) of <a class="autorefs autorefs-internal" title="            MessageBoxOption" href="#msl.loadlib.activex.MessageBoxOption">MessageBoxOption</a> values.</p>
+(bitwise OR) of <a class="autorefs autorefs-internal" title="            MessageBoxOption" href="./#msl.loadlib.activex.MessageBoxOption">MessageBoxOption</a> values.</p>
               </div>
             </td>
             <td>
@@ -4466,7 +4488,10 @@ the ActiveX object. Can be any combination (bitwise OR) of
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/msl/loadlib/activex.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1171</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1168</span>
+<span class="normal">1169</span>
+<span class="normal">1170</span>
+<span class="normal">1171</span>
 <span class="normal">1172</span>
 <span class="normal">1173</span>
 <span class="normal">1174</span>
@@ -4487,11 +4512,7 @@ the ActiveX object. Can be any combination (bitwise OR) of
 <span class="normal">1189</span>
 <span class="normal">1190</span>
 <span class="normal">1191</span>
-<span class="normal">1192</span>
-<span class="normal">1193</span>
-<span class="normal">1194</span>
-<span class="normal">1195</span>
-<span class="normal">1196</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@staticmethod</span>
+<span class="normal">1192</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@staticmethod</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">message_box</span><span class="p">(</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">hwnd</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -4515,8 +4536,7 @@ the ActiveX object. Can be any combination (bitwise OR) of
 <span class="sd">    Returns:</span>
 <span class="sd">        An indication of how the message box was closed.</span>
 <span class="sd">    """</span>
-    <span class="n">ret</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">user32</span><span class="o">.</span><span class="n">MessageBoxExW</span><span class="p">(</span><span class="n">hwnd</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">options</span><span class="p">,</span> <span class="n">language_id</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">ret</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">user32</span><span class="o">.</span><span class="n">MessageBoxExW</span><span class="p">(</span><span class="n">hwnd</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">options</span><span class="p">,</span> <span class="n">language_id</span><span class="p">))</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -4547,7 +4567,11 @@ thread if you want to execute other code while the application is running.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/msl/loadlib/activex.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1198</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1194</span>
+<span class="normal">1195</span>
+<span class="normal">1196</span>
+<span class="normal">1197</span>
+<span class="normal">1198</span>
 <span class="normal">1199</span>
 <span class="normal">1200</span>
 <span class="normal">1201</span>
@@ -4556,11 +4580,7 @@ thread if you want to execute other code while the application is running.</p>
 <span class="normal">1204</span>
 <span class="normal">1205</span>
 <span class="normal">1206</span>
-<span class="normal">1207</span>
-<span class="normal">1208</span>
-<span class="normal">1209</span>
-<span class="normal">1210</span>
-<span class="normal">1211</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@staticmethod</span>
+<span class="normal">1207</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@staticmethod</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Run the application.</span>
 
@@ -4678,12 +4698,12 @@ thread if you want to execute other code while the application is running.</p>
                 <code>flags</code>
             </td>
             <td>
-                  <code><a class="autorefs autorefs-internal" title="            WindowPosition (msl.loadlib.activex.WindowPosition)" href="#msl.loadlib.activex.WindowPosition">WindowPosition</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            WindowPosition (msl.loadlib.activex.WindowPosition)" href="./#msl.loadlib.activex.WindowPosition">WindowPosition</a></code>
             </td>
             <td>
               <div class="doc-md-description">
                 <p>The window sizing and positioning flags. Can be any combination
-(bitwise OR) of <a class="autorefs autorefs-internal" title="            WindowPosition" href="#msl.loadlib.activex.WindowPosition">WindowPosition</a> values.</p>
+(bitwise OR) of <a class="autorefs autorefs-internal" title="            WindowPosition" href="./#msl.loadlib.activex.WindowPosition">WindowPosition</a> values.</p>
               </div>
             </td>
             <td>
@@ -4696,7 +4716,11 @@ thread if you want to execute other code while the application is running.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/msl/loadlib/activex.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1213</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1209</span>
+<span class="normal">1210</span>
+<span class="normal">1211</span>
+<span class="normal">1212</span>
+<span class="normal">1213</span>
 <span class="normal">1214</span>
 <span class="normal">1215</span>
 <span class="normal">1216</span>
@@ -4705,11 +4729,7 @@ thread if you want to execute other code while the application is running.</p>
 <span class="normal">1219</span>
 <span class="normal">1220</span>
 <span class="normal">1221</span>
-<span class="normal">1222</span>
-<span class="normal">1223</span>
-<span class="normal">1224</span>
-<span class="normal">1225</span>
-<span class="normal">1226</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">set_window_position</span><span class="p">(</span>
+<span class="normal">1222</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">set_window_position</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">flags</span><span class="p">:</span> <span class="n">WindowPosition</span> <span class="o">=</span> <span class="n">WindowPosition</span><span class="o">.</span><span class="n">NONE</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Set the position of the main window.</span>
@@ -4794,15 +4814,15 @@ thread if you want to execute other code while the application is running.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/msl/loadlib/activex.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1228</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1224</span>
+<span class="normal">1225</span>
+<span class="normal">1226</span>
+<span class="normal">1227</span>
+<span class="normal">1228</span>
 <span class="normal">1229</span>
 <span class="normal">1230</span>
 <span class="normal">1231</span>
-<span class="normal">1232</span>
-<span class="normal">1233</span>
-<span class="normal">1234</span>
-<span class="normal">1235</span>
-<span class="normal">1236</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">set_window_size</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="normal">1232</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">set_window_size</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Set the size of the main window.</span>
 
 <span class="sd">    Args:</span>
@@ -4866,13 +4886,13 @@ thread if you want to execute other code while the application is running.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/msl/loadlib/activex.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1238</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1234</span>
+<span class="normal">1235</span>
+<span class="normal">1236</span>
+<span class="normal">1237</span>
+<span class="normal">1238</span>
 <span class="normal">1239</span>
-<span class="normal">1240</span>
-<span class="normal">1241</span>
-<span class="normal">1242</span>
-<span class="normal">1243</span>
-<span class="normal">1244</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">set_window_title</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">title</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="normal">1240</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">set_window_title</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">title</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Set the text to display in the window's title bar.</span>
 
 <span class="sd">    Args:</span>
@@ -4917,7 +4937,7 @@ thread if you want to execute other code while the application is running.</p>
                 <code>command</code>
             </td>
             <td>
-                  <code><a class="autorefs autorefs-internal" title="            ShowWindow (msl.loadlib.activex.ShowWindow)" href="#msl.loadlib.activex.ShowWindow">ShowWindow</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            ShowWindow (msl.loadlib.activex.ShowWindow)" href="./#msl.loadlib.activex.ShowWindow">ShowWindow</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -4934,15 +4954,15 @@ thread if you want to execute other code while the application is running.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/msl/loadlib/activex.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1246</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1242</span>
+<span class="normal">1243</span>
+<span class="normal">1244</span>
+<span class="normal">1245</span>
+<span class="normal">1246</span>
 <span class="normal">1247</span>
 <span class="normal">1248</span>
 <span class="normal">1249</span>
-<span class="normal">1250</span>
-<span class="normal">1251</span>
-<span class="normal">1252</span>
-<span class="normal">1253</span>
-<span class="normal">1254</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">command</span><span class="p">:</span> <span class="n">ShowWindow</span> <span class="o">=</span> <span class="n">ShowWindow</span><span class="o">.</span><span class="n">NORMAL</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="normal">1250</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">command</span><span class="p">:</span> <span class="n">ShowWindow</span> <span class="o">=</span> <span class="n">ShowWindow</span><span class="o">.</span><span class="n">NORMAL</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Show the main application window.</span>
 
 <span class="sd">    Args:</span>
@@ -4997,7 +5017,7 @@ thread if you want to execute other code while the application is running.</p>
             <td>
               <div class="doc-md-description">
                 <p>The event connection(s) to stop listening to. The object is one that
-is returned by <a class="autorefs autorefs-internal" title="            handle_events" href="#msl.loadlib.activex.Application.handle_events">handle_events</a>. If no
+is returned by <a class="autorefs autorefs-internal" title="            handle_events" href="./#msl.loadlib.activex.Application.handle_events">handle_events</a>. If no
 arguments are specified, stops handling all ActiveX events. It is also necessary to
 delete (<a class="autorefs autorefs-external" href="https://docs.python.org/3/reference/simple_stmts.html#del">del</a>) the connection variable(s) in the calling program (and maybe invoke
 the Python garbage collector) if events are still firing.</p>
@@ -5013,7 +5033,11 @@ the Python garbage collector) if events are still firing.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/msl/loadlib/activex.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1261</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1257</span>
+<span class="normal">1258</span>
+<span class="normal">1259</span>
+<span class="normal">1260</span>
+<span class="normal">1261</span>
 <span class="normal">1262</span>
 <span class="normal">1263</span>
 <span class="normal">1264</span>
@@ -5029,11 +5053,7 @@ the Python garbage collector) if events are still firing.</p>
 <span class="normal">1274</span>
 <span class="normal">1275</span>
 <span class="normal">1276</span>
-<span class="normal">1277</span>
-<span class="normal">1278</span>
-<span class="normal">1279</span>
-<span class="normal">1280</span>
-<span class="normal">1281</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">unhandle_events</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">advise_connection</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="normal">1277</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">unhandle_events</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">advise_connection</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Stop handling ActiveX events.</span>
 
 <span class="sd">    !!! note "Added in version 1.1"</span>
@@ -5112,16 +5132,16 @@ the Python garbage collector) if events are still firing.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/msl/loadlib/activex.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1283</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1279</span>
+<span class="normal">1280</span>
+<span class="normal">1281</span>
+<span class="normal">1282</span>
+<span class="normal">1283</span>
 <span class="normal">1284</span>
 <span class="normal">1285</span>
 <span class="normal">1286</span>
 <span class="normal">1287</span>
-<span class="normal">1288</span>
-<span class="normal">1289</span>
-<span class="normal">1290</span>
-<span class="normal">1291</span>
-<span class="normal">1292</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">wait_for_events</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="normal">1288</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">wait_for_events</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Wait for ActiveX events to occur (see [PumpEvents][]{:target="_blank"}).</span>
 
 <span class="sd">    !!! note "Added in version 1.1"</span>
@@ -5130,7 +5150,7 @@ the Python garbage collector) if events are still firing.</p>
 <span class="sd">        timeout: The number of seconds to wait for events to occur.</span>
 <span class="sd">    """</span>
     <span class="k">assert</span> <span class="n">client</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>  <span class="c1"># noqa: S101</span>
-    <span class="n">client</span><span class="o">.</span><span class="n">PumpEvents</span><span class="p">(</span><span class="n">timeout</span><span class="p">)</span>
+    <span class="n">_</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">PumpEvents</span><span class="p">(</span><span class="n">timeout</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -5717,8 +5737,7 @@ the Python garbage collector) if events are still firing.</p>
 
                   <details class="mkdocstrings-source">
                     <summary>Source code in <code>src/msl/loadlib/activex.py</code></summary>
-                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">614</span>
-<span class="normal">615</span>
+                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">615</span>
 <span class="normal">616</span>
 <span class="normal">617</span>
 <span class="normal">618</span>
@@ -5740,7 +5759,8 @@ the Python garbage collector) if events are still firing.</p>
 <span class="normal">634</span>
 <span class="normal">635</span>
 <span class="normal">636</span>
-<span class="normal">637</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file</span><span class="p">:</span> <span class="n">PathLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">hinstance</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="normal">637</span>
+<span class="normal">638</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file</span><span class="p">:</span> <span class="n">PathLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">hinstance</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Extract an icon from an executable file, DLL or icon file.</span>
 
 <span class="sd">    Args:</span>
@@ -5759,7 +5779,7 @@ the Python garbage collector) if events are still firing.</p>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">hinstance</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">hinstance</span> <span class="o">=</span> <span class="n">kernel32</span><span class="o">.</span><span class="n">GetModuleHandleW</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+        <span class="n">hinstance</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">kernel32</span><span class="o">.</span><span class="n">GetModuleHandleW</span><span class="p">(</span><span class="kc">None</span><span class="p">))</span>
 
     <span class="bp">self</span><span class="o">.</span><span class="n">_file</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">fsdecode</span><span class="p">(</span><span class="n">file</span><span class="p">)</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">index</span>
@@ -5822,11 +5842,11 @@ the Python garbage collector) if events are still firing.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/msl/loadlib/activex.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">652</span>
-<span class="normal">653</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">653</span>
 <span class="normal">654</span>
 <span class="normal">655</span>
-<span class="normal">656</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">destroy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="normal">656</span>
+<span class="normal">657</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">destroy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Destroys the icon and frees any memory the icon occupied."""</span>
     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_hicon</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_hicon</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
         <span class="n">user32</span><span class="o">.</span><span class="n">DestroyIcon</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_hicon</span><span class="p">)</span>
@@ -5871,7 +5891,7 @@ the Python garbage collector) if events are still firing.</p>
 
   
       property
-  " href="#msl.loadlib.activex.Application.menu">Application.menu</a>
+  " href="./#msl.loadlib.activex.Application.menu">Application.menu</a>
 property to access the menu instance.</p>
 </div>
 
@@ -5884,15 +5904,15 @@ property to access the menu instance.</p>
 
                   <details class="mkdocstrings-source">
                     <summary>Source code in <code>src/msl/loadlib/activex.py</code></summary>
-                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">860</span>
-<span class="normal">861</span>
+                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">861</span>
 <span class="normal">862</span>
 <span class="normal">863</span>
 <span class="normal">864</span>
 <span class="normal">865</span>
 <span class="normal">866</span>
 <span class="normal">867</span>
-<span class="normal">868</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="normal">868</span>
+<span class="normal">869</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A menu associated with the main application window.</span>
 
 <span class="sd">    !!! warning</span>
@@ -5961,7 +5981,7 @@ property to access the menu instance.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Create a new <a class="autorefs autorefs-internal" title="            MenuItem" href="#msl.loadlib.activex.MenuItem">MenuItem</a> and append it to a popup menu.</p>
+        <p>Create a new <a class="autorefs autorefs-internal" title="            MenuItem" href="./#msl.loadlib.activex.MenuItem">MenuItem</a> and append it to a popup menu.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -6012,12 +6032,12 @@ property to access the menu instance.</p>
                 <code>callback</code>
             </td>
             <td>
-                  <code><a class="autorefs autorefs-external" title="typing.Callable" href="https://docs.python.org/3/library/typing.html#typing.Callable">Callable</a>[[<a class="autorefs autorefs-internal" title="            MenuItem (msl.loadlib.activex.MenuItem)" href="#msl.loadlib.activex.MenuItem">MenuItem</a>], None] | None</code>
+                  <code><a class="autorefs autorefs-external" title="typing.Callable" href="https://docs.python.org/3/library/typing.html#typing.Callable">Callable</a>[[<a class="autorefs autorefs-internal" title="            MenuItem (msl.loadlib.activex.MenuItem)" href="./#msl.loadlib.activex.MenuItem">MenuItem</a>], None] | None</code>
             </td>
             <td>
               <div class="doc-md-description">
                 <p>A callable object that will be called when this menu item is selected.
-The callable object will receive the <a class="autorefs autorefs-internal" title="            MenuItem" href="#msl.loadlib.activex.MenuItem">MenuItem</a>
+The callable object will receive the <a class="autorefs autorefs-internal" title="            MenuItem" href="./#msl.loadlib.activex.MenuItem">MenuItem</a>
 instance as an argument and the returned object is ignored.</p>
               </div>
             </td>
@@ -6046,12 +6066,12 @@ instance as an argument and the returned object is ignored.</p>
                 <code>flags</code>
             </td>
             <td>
-                  <code><a class="autorefs autorefs-internal" title="            MenuFlag (msl.loadlib.activex.MenuFlag)" href="#msl.loadlib.activex.MenuFlag">MenuFlag</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            MenuFlag (msl.loadlib.activex.MenuFlag)" href="./#msl.loadlib.activex.MenuFlag">MenuFlag</a></code>
             </td>
             <td>
               <div class="doc-md-description">
                 <p>Controls the appearance and behaviour of the new menu item. Can be any
-combination (bitwise OR) of <a class="autorefs autorefs-internal" title="            MenuFlag" href="#msl.loadlib.activex.MenuFlag">MenuFlag</a> values.</p>
+combination (bitwise OR) of <a class="autorefs autorefs-internal" title="            MenuFlag" href="./#msl.loadlib.activex.MenuFlag">MenuFlag</a> values.</p>
               </div>
             </td>
             <td>
@@ -6073,7 +6093,7 @@ combination (bitwise OR) of <a class="autorefs autorefs-internal" title="       
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-internal" title="            MenuItem (msl.loadlib.activex.MenuItem)" href="#msl.loadlib.activex.MenuItem">MenuItem</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            MenuItem (msl.loadlib.activex.MenuItem)" href="./#msl.loadlib.activex.MenuItem">MenuItem</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -6087,8 +6107,7 @@ combination (bitwise OR) of <a class="autorefs autorefs-internal" title="       
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/msl/loadlib/activex.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">870</span>
-<span class="normal">871</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">871</span>
 <span class="normal">872</span>
 <span class="normal">873</span>
 <span class="normal">874</span>
@@ -6111,7 +6130,8 @@ combination (bitwise OR) of <a class="autorefs autorefs-internal" title="       
 <span class="normal">891</span>
 <span class="normal">892</span>
 <span class="normal">893</span>
-<span class="normal">894</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">append</span><span class="p">(</span>
+<span class="normal">894</span>
+<span class="normal">895</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">append</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">hmenu</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
     <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -6190,7 +6210,7 @@ combination (bitwise OR) of <a class="autorefs autorefs-internal" title="       
                 <code>menu_group</code>
             </td>
             <td>
-                  <code><a class="autorefs autorefs-internal" title="            MenuGroup (msl.loadlib.activex.MenuGroup)" href="#msl.loadlib.activex.MenuGroup">MenuGroup</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            MenuGroup (msl.loadlib.activex.MenuGroup)" href="./#msl.loadlib.activex.MenuGroup">MenuGroup</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -6207,8 +6227,7 @@ combination (bitwise OR) of <a class="autorefs autorefs-internal" title="       
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/msl/loadlib/activex.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">896</span>
-<span class="normal">897</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">897</span>
 <span class="normal">898</span>
 <span class="normal">899</span>
 <span class="normal">900</span>
@@ -6220,7 +6239,8 @@ combination (bitwise OR) of <a class="autorefs autorefs-internal" title="       
 <span class="normal">906</span>
 <span class="normal">907</span>
 <span class="normal">908</span>
-<span class="normal">909</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">append_group</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">hmenu</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">menu_group</span><span class="p">:</span> <span class="n">MenuGroup</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="normal">909</span>
+<span class="normal">910</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">append_group</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">hmenu</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">menu_group</span><span class="p">:</span> <span class="n">MenuGroup</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Append a group of menu items to a popup menu.</span>
 
 <span class="sd">    Args:</span>
@@ -6228,11 +6248,11 @@ combination (bitwise OR) of <a class="autorefs autorefs-internal" title="       
 <span class="sd">        menu_group: A group of menu items.</span>
 <span class="sd">    """</span>
     <span class="c1"># all future item's appended to the group will have the same hmenu value</span>
-    <span class="n">menu_group</span><span class="o">.</span><span class="n">_hmenu</span> <span class="o">=</span> <span class="n">hmenu</span>  <span class="c1"># pyright: ignore[reportPrivateUsage]  # noqa: SLF001</span>
+    <span class="n">menu_group</span><span class="o">.</span><span class="n">_hmenu</span> <span class="o">=</span> <span class="n">hmenu</span>  <span class="c1"># noqa: SLF001</span>
 
     <span class="c1"># use menu_group._items to include the group's separator's</span>
-    <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">menu_group</span><span class="o">.</span><span class="n">_items</span><span class="p">:</span>  <span class="c1"># pyright: ignore[reportPrivateUsage]  # noqa: SLF001</span>
-        <span class="n">item</span><span class="o">.</span><span class="n">_hmenu</span> <span class="o">=</span> <span class="n">hmenu</span>  <span class="c1"># pyright: ignore[reportPrivateUsage]  # noqa: SLF001</span>
+    <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">menu_group</span><span class="o">.</span><span class="n">_items</span><span class="p">:</span>  <span class="c1"># pyrefly: ignore[protected-access]  # noqa: SLF001</span>
+        <span class="n">item</span><span class="o">.</span><span class="n">_hmenu</span> <span class="o">=</span> <span class="n">hmenu</span>  <span class="c1"># noqa: SLF001</span>
         <span class="n">_maybe_append_item_to_menu</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -6289,13 +6309,13 @@ combination (bitwise OR) of <a class="autorefs autorefs-internal" title="       
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/msl/loadlib/activex.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">911</span>
-<span class="normal">912</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">912</span>
 <span class="normal">913</span>
 <span class="normal">914</span>
 <span class="normal">915</span>
 <span class="normal">916</span>
-<span class="normal">917</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">append_separator</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">hmenu</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="normal">917</span>
+<span class="normal">918</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">append_separator</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">hmenu</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Append a horizontal dividing line to a popup menu.</span>
 
 <span class="sd">    Args:</span>
@@ -6380,8 +6400,7 @@ combination (bitwise OR) of <a class="autorefs autorefs-internal" title="       
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/msl/loadlib/activex.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">919</span>
-<span class="normal">920</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">920</span>
 <span class="normal">921</span>
 <span class="normal">922</span>
 <span class="normal">923</span>
@@ -6392,7 +6411,8 @@ combination (bitwise OR) of <a class="autorefs autorefs-internal" title="       
 <span class="normal">928</span>
 <span class="normal">929</span>
 <span class="normal">930</span>
-<span class="normal">931</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">create</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="normal">931</span>
+<span class="normal">932</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">create</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Create a new popup menu and append it to the main menu.</span>
 
 <span class="sd">    Args:</span>
@@ -6402,7 +6422,7 @@ combination (bitwise OR) of <a class="autorefs autorefs-internal" title="       
 <span class="sd">        The handle to the popup menu that was created.</span>
 <span class="sd">    """</span>
     <span class="n">flags</span> <span class="o">=</span> <span class="n">MenuFlag</span><span class="o">.</span><span class="n">STRING</span> <span class="o">|</span> <span class="n">MenuFlag</span><span class="o">.</span><span class="n">POPUP</span>
-    <span class="n">h</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">user32</span><span class="o">.</span><span class="n">CreatePopupMenu</span><span class="p">()</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">user32</span><span class="o">.</span><span class="n">CreatePopupMenu</span><span class="p">())</span>
     <span class="n">user32</span><span class="o">.</span><span class="n">AppendMenuW</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_hmenu</span><span class="p">,</span> <span class="n">flags</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">h</span>
 </code></pre></div></td></tr></table></div>
@@ -6629,7 +6649,7 @@ combination (bitwise OR) of <a class="autorefs autorefs-internal" title="       
 
 
 
-        <p>A group of <a class="autorefs autorefs-internal" title="            MenuItem" href="#msl.loadlib.activex.MenuItem">MenuItem</a>s.</p>
+        <p>A group of <a class="autorefs autorefs-internal" title="            MenuItem" href="./#msl.loadlib.activex.MenuItem">MenuItem</a>s.</p>
 
         <p>Only one item in the group may have a check mark to indicate
 that a particular item is selected.</p>
@@ -6674,8 +6694,7 @@ that a particular item is selected.</p>
 
                   <details class="mkdocstrings-source">
                     <summary>Source code in <code>src/msl/loadlib/activex.py</code></summary>
-                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">753</span>
-<span class="normal">754</span>
+                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">754</span>
 <span class="normal">755</span>
 <span class="normal">756</span>
 <span class="normal">757</span>
@@ -6685,7 +6704,8 @@ that a particular item is selected.</p>
 <span class="normal">761</span>
 <span class="normal">762</span>
 <span class="normal">763</span>
-<span class="normal">764</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="normal">764</span>
+<span class="normal">765</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A group of [MenuItem][msl.loadlib.activex.MenuItem]s.</span>
 
 <span class="sd">    Only one item in the group may have a check mark to indicate</span>
@@ -6729,7 +6749,7 @@ that a particular item is selected.</p>
 
     <div class="doc doc-contents ">
 
-        <p><a class="autorefs autorefs-internal" title="            MenuItem" href="#msl.loadlib.activex.MenuItem">MenuItem</a> | <code>None</code> &mdash; The menu item in the group that is checked.</p>
+        <p><a class="autorefs autorefs-internal" title="            MenuItem" href="./#msl.loadlib.activex.MenuItem">MenuItem</a> | <code>None</code> &mdash; The menu item in the group that is checked.</p>
 
     </div>
 
@@ -6753,7 +6773,7 @@ that a particular item is selected.</p>
 
     <div class="doc doc-contents ">
 
-        <p><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a> &mdash; The handle to the <a class="autorefs autorefs-internal" title="            Menu" href="#msl.loadlib.activex.Menu">Menu</a> that the menu group belongs to.</p>
+        <p><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a> &mdash; The handle to the <a class="autorefs autorefs-internal" title="            Menu" href="./#msl.loadlib.activex.Menu">Menu</a> that the menu group belongs to.</p>
 <div class="admonition note">
 <p class="admonition-title">Added in version 1.1</p>
 </div>
@@ -6804,7 +6824,7 @@ that a particular item is selected.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Create a new <a class="autorefs autorefs-internal" title="            MenuItem" href="#msl.loadlib.activex.MenuItem">MenuItem</a> and append it to the group.</p>
+        <p>Create a new <a class="autorefs autorefs-internal" title="            MenuItem" href="./#msl.loadlib.activex.MenuItem">MenuItem</a> and append it to the group.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -6839,12 +6859,12 @@ that a particular item is selected.</p>
                 <code>callback</code>
             </td>
             <td>
-                  <code><a class="autorefs autorefs-external" title="typing.Callable" href="https://docs.python.org/3/library/typing.html#typing.Callable">Callable</a>[[<a class="autorefs autorefs-internal" title="            MenuItem (msl.loadlib.activex.MenuItem)" href="#msl.loadlib.activex.MenuItem">MenuItem</a>], None] | None</code>
+                  <code><a class="autorefs autorefs-external" title="typing.Callable" href="https://docs.python.org/3/library/typing.html#typing.Callable">Callable</a>[[<a class="autorefs autorefs-internal" title="            MenuItem (msl.loadlib.activex.MenuItem)" href="./#msl.loadlib.activex.MenuItem">MenuItem</a>], None] | None</code>
             </td>
             <td>
               <div class="doc-md-description">
                 <p>A callable object that will be called when this menu item is selected.
-The callable object will receive the <a class="autorefs autorefs-internal" title="            MenuItem" href="#msl.loadlib.activex.MenuItem">MenuItem</a>
+The callable object will receive the <a class="autorefs autorefs-internal" title="            MenuItem" href="./#msl.loadlib.activex.MenuItem">MenuItem</a>
 instance as an argument and the returned object is ignored.</p>
               </div>
             </td>
@@ -6873,12 +6893,12 @@ instance as an argument and the returned object is ignored.</p>
                 <code>flags</code>
             </td>
             <td>
-                  <code><a class="autorefs autorefs-internal" title="            MenuFlag (msl.loadlib.activex.MenuFlag)" href="#msl.loadlib.activex.MenuFlag">MenuFlag</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            MenuFlag (msl.loadlib.activex.MenuFlag)" href="./#msl.loadlib.activex.MenuFlag">MenuFlag</a></code>
             </td>
             <td>
               <div class="doc-md-description">
                 <p>Controls the appearance and behaviour of the new menu item. Can be any
-combination (bitwise OR) of <a class="autorefs autorefs-internal" title="            MenuFlag" href="#msl.loadlib.activex.MenuFlag">MenuFlag</a> values.</p>
+combination (bitwise OR) of <a class="autorefs autorefs-internal" title="            MenuFlag" href="./#msl.loadlib.activex.MenuFlag">MenuFlag</a> values.</p>
               </div>
             </td>
             <td>
@@ -6900,7 +6920,7 @@ combination (bitwise OR) of <a class="autorefs autorefs-internal" title="       
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-internal" title="            MenuItem (msl.loadlib.activex.MenuItem)" href="#msl.loadlib.activex.MenuItem">MenuItem</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            MenuItem (msl.loadlib.activex.MenuItem)" href="./#msl.loadlib.activex.MenuItem">MenuItem</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -6914,8 +6934,7 @@ combination (bitwise OR) of <a class="autorefs autorefs-internal" title="       
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/msl/loadlib/activex.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">796</span>
-<span class="normal">797</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">797</span>
 <span class="normal">798</span>
 <span class="normal">799</span>
 <span class="normal">800</span>
@@ -6938,7 +6957,8 @@ combination (bitwise OR) of <a class="autorefs autorefs-internal" title="       
 <span class="normal">817</span>
 <span class="normal">818</span>
 <span class="normal">819</span>
-<span class="normal">820</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">append</span><span class="p">(</span>
+<span class="normal">820</span>
+<span class="normal">821</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">append</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
@@ -6987,9 +7007,9 @@ combination (bitwise OR) of <a class="autorefs autorefs-internal" title="       
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/msl/loadlib/activex.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">822</span>
-<span class="normal">823</span>
-<span class="normal">824</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">append_separator</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">823</span>
+<span class="normal">824</span>
+<span class="normal">825</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">append_separator</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Append a horizontal dividing line to the group."""</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">MenuItem</span><span class="p">(</span><span class="n">hmenu</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_hmenu</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">callback</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">flags</span><span class="o">=</span><span class="n">MenuFlag</span><span class="o">.</span><span class="n">SEPARATOR</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="kc">None</span><span class="p">))</span>
 </code></pre></div></td></tr></table></div>
@@ -7027,8 +7047,8 @@ combination (bitwise OR) of <a class="autorefs autorefs-internal" title="       
         <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Do not instantiate this class directly. Use
-<a class="autorefs autorefs-internal" title="            append" href="#msl.loadlib.activex.MenuGroup.append">MenuGroup.append</a>
-or <a class="autorefs autorefs-internal" title="            append" href="#msl.loadlib.activex.Menu.append">Menu.append</a>
+<a class="autorefs autorefs-internal" title="            append" href="./#msl.loadlib.activex.MenuGroup.append">MenuGroup.append</a>
+or <a class="autorefs autorefs-internal" title="            append" href="./#msl.loadlib.activex.Menu.append">Menu.append</a>
 to create a new menu item.</p>
 </div>
 
@@ -7041,8 +7061,7 @@ to create a new menu item.</p>
 
                   <details class="mkdocstrings-source">
                     <summary>Source code in <code>src/msl/loadlib/activex.py</code></summary>
-                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">662</span>
-<span class="normal">663</span>
+                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">663</span>
 <span class="normal">664</span>
 <span class="normal">665</span>
 <span class="normal">666</span>
@@ -7061,7 +7080,8 @@ to create a new menu item.</p>
 <span class="normal">679</span>
 <span class="normal">680</span>
 <span class="normal">681</span>
-<span class="normal">682</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="normal">682</span>
+<span class="normal">683</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A menu item that belongs to a popup menu.</span>
 
 <span class="sd">    !!! warning</span>
@@ -7113,8 +7133,8 @@ to create a new menu item.</p>
 
     <div class="doc doc-contents ">
 
-        <p><a class="autorefs autorefs-external" href="https://docs.python.org/3/glossary.html#term-callable">Callable</a>[[<a class="autorefs autorefs-internal" title="            MenuItem" href="#msl.loadlib.activex.MenuItem">MenuItem</a>], <code>None</code>] | <code>None</code> &mdash; The function to call when the menu item is clicked.</p>
-<p>The function receives an instance of the <a class="autorefs autorefs-internal" title="            MenuItem" href="#msl.loadlib.activex.MenuItem">MenuItem</a>
+        <p><a class="autorefs autorefs-external" href="https://docs.python.org/3/glossary.html#term-callable">Callable</a>[[<a class="autorefs autorefs-internal" title="            MenuItem" href="./#msl.loadlib.activex.MenuItem">MenuItem</a>], <code>None</code>] | <code>None</code> &mdash; The function to call when the menu item is clicked.</p>
+<p>The function receives an instance of the <a class="autorefs autorefs-internal" title="            MenuItem" href="./#msl.loadlib.activex.MenuItem">MenuItem</a>
 that was selected as an argument and the return type is <code>None</code>.</p>
 
     </div>
@@ -8696,17 +8716,21 @@ that was selected as an argument and the return type is <code>None</code>.</p>
 
 
 
+
+
                 
               </article>
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
   Back to top
 </button>
         
@@ -8722,7 +8746,7 @@ that was selected as an argument and the return type is <code>None</code>.</p>
           <a href="../server32/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Server32">
             <div class="md-footer__button md-icon">
               
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
             </div>
             <div class="md-footer__title">
               <span class="md-footer__direction">
@@ -8747,7 +8771,7 @@ that was selected as an argument and the return type is <code>None</code>.</p>
             </div>
             <div class="md-footer__button md-icon">
               
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </div>
           </a>
         
@@ -8759,13 +8783,13 @@ that was selected as an argument and the return type is <code>None</code>.</p>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2017 - 2026 Measurement Standards Laboratory of New Zealand
+      Copyright &copy; 2017 - 2027 Measurement Standards Laboratory of New Zealand
     </div>
   
   
     Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
     </a>
   
 </div>
@@ -8781,7 +8805,7 @@ that was selected as an argument and the return type is <code>None</code>.</p>
       
     
     <a href="https://github.com/MSLNZ/msl-loadlib/" target="_blank" rel="noopener" title="github.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
     </a>
   
     
@@ -8792,7 +8816,7 @@ that was selected as an argument and the return type is <code>None</code>.</p>
       
     
     <a href="https://pypi.org/project/msl-loadlib/" target="_blank" rel="noopener" title="pypi.org" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2h-40.1v47.4c0 36.8-31.2 67.8-66.8 67.8H172.7c-29.2 0-53.4 25-53.4 54.3v101.8c0 29 25.2 46 53.4 54.3 33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3v-40.7H226.2v-13.6h160.2c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6M286.2 444.7a20.4 20.4 0 1 1 0-40.7 20.4 20.4 0 1 1 0 40.7M167.8 248.1h106.8c29.7 0 53.4-24.5 53.4-54.3V91.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8.1-45.2 8-53.4 24.7-53.4 55.6v40.7h106.9v13.6h-147c-31.1 0-58.3 18.7-66.8 54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2H101v-48.8c0-35.3 30.5-66.4 66.8-66.4m-6.6-183.4a20.4 20.4 0 1 1 0 40.8 20.4 20.4 0 1 1 0-40.8"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2h-40.1v47.4c0 36.8-31.2 67.8-66.8 67.8H172.7c-29.2 0-53.4 25-53.4 54.3v101.8c0 29 25.2 46 53.4 54.3 33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3v-40.7H226.2v-13.6h160.2c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6M286.2 444.7a20.4 20.4 0 1 1 0-40.7 20.4 20.4 0 1 1 0 40.7M167.8 248.1h106.8c29.7 0 53.4-24.5 53.4-54.3V91.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8.1-45.2 8-53.4 24.7-53.4 55.6v40.7h106.9v13.6h-147c-31.1 0-58.3 18.7-66.8 54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2H101v-48.8c0-35.3 30.5-66.4 66.8-66.4m-6.6-183.4a20.4 20.4 0 1 1 0 40.8 20.4 20.4 0 1 1 0-40.8"/></svg>
     </a>
   
 </div>
@@ -8802,7 +8826,7 @@ that was selected as an argument and the return type is <code>None</code>.</p>
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
@@ -8810,10 +8834,15 @@ that was selected as an argument and the return type is <code>None</code>.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer", "navigation.indexes", "navigation.top", "navigation.tabs", "navigation.tabs.sticky", "search.highlight", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","content.tabs.link","navigation.footer","navigation.indexes","navigation.top","navigation.tabs","navigation.tabs.sticky","search.highlight","search.suggest"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
       
     
   </body>
